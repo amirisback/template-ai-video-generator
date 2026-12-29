@@ -1,0 +1,34 @@
+## Alur Pembuatan Video Pendek 30 Detik (Series / Dracin)
+
+1. Ide Cerita (Ideasi) Besar (Sinopsis, Premis, Penentuan Jumlah Character, Penentuan Latar Tempat / Lokasi), langsung deklarasikan dalam beberapa episode, Saran Gemini Ai - Deep Dive
+2. Penentuan durasi waktu untuk setiap episode
+3. Naskah Full Total Episode, (Hindari Generate Naskah per Episode untuk mengurangi inkonsistensi cerita, bisa juga disini untuk Penentuan Jumlah Character, Penentuan Latar Tempat / Lokasi)
+4. Breakdown naskah per episode
+5. Generate Master Reference Character (semua character yang di inginkan)
+6. Generate Master Reference Untuk Lokasi
+7. [Opsional] - Detail Item (untuk keperluan UGC / Ads / Iklan)
+8. [Optional] - Generate Keyframe 
+9. Prompting Script Setiap Episode (Auto di pecah dalam beberapa Scene, dalam Scene dipecah ada beberapa shot) Urutannya Episode -> Scene -> Shot
+10. Generate Video (Character, (Detail Item [Optional]), Lokasi / Latar tempat, (Detail Keyframe [Optional])
+
+- Note : Langkah 4 - 10 = Per 1 Episode (Saran : Chat GPT)
+- Note : Langkah 10 : Google Flow
+
+## Contoh Trial Pembuatan Episode 1
+
+Hand-on
+## Material Video (Gemini Ai) 
+1. Ide cerita
+2. Buatkan Sinposis Premis
+3. Tentukan Jumlah Character, Penentuan Latar Tempat / Lokasi
+4. Buatkan Hook dan Cliffhanger setiap episode (masukkan hook dan cliffhanger kedalam full naskah episodenya)
+5. Naskah Full Total Episode
+6. Generate Master Reference Character yang sudah di siapkan
+7. Generate Master Reference Untuk Lokasi
+8. Prompting Script untuk setiap episode
+
+
+## Generate Video (Google Flow)
+1. Generate Character -> Create Character -> + add From Project
+2. Masukkan Prompt Episode / shot + Total Character / Character yang terlibat + Lokasi + Keyframe
+3. Untuk menyambungkan setiap video, tombol + pojok kanan atas, create Scene / bisa juga didownload di edit di platform editing lain

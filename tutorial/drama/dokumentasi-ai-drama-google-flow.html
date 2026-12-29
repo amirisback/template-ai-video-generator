@@ -1,0 +1,3587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content =
+        savedScheme === "light" || savedScheme === "dark" ? savedScheme : "light dark";
+    } catch {}
+  </script>
+  <title>Dokumentasi Lengkap Generate Video AI Drama — Google Flow</title>
+  <meta name="description" content="Panduan lengkap pembuatan video pendek AI Drama (Series / Dracin) 30 detik menggunakan Gemini AI, ChatGPT, dan Google Flow, dilengkapi bank prompt siap pakai dan studi kasus nyata.">
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* Palette tokens with fallbacks for browsers without light-dark() */
+      --bg-light: #f6f7fb;
+      --bg-dark: #0d1017;
+      --surface-light: #ffffff;
+      --surface-dark: #141923;
+      --surface-2-light: #eef1f7;
+      --surface-2-dark: #1c2331;
+      --text-light: #161b26;
+      --text-dark: #eef2f8;
+      --muted-light: #525e75;
+      --muted-dark: #9aa7bd;
+      --border-light: #dce2ee;
+      --border-dark: #283244;
+      --accent-light: #4f46e5;
+      --accent-dark: #818cf8;
+      --accent-soft-light: #eef2ff;
+      --accent-soft-dark: #1f2442;
+      --amber-light: #b45309;
+      --amber-dark: #fbbf24;
+      --amber-soft-light: #fef3c7;
+      --amber-soft-dark: #33270d;
+      --green-light: #15803d;
+      --green-dark: #4ade80;
+      --green-soft-light: #dcfce7;
+      --green-soft-dark: #122d1f;
+      --red-light: #b91c1c;
+      --red-dark: #f87171;
+      --red-soft-light: #fee2e2;
+      --red-soft-dark: #331618;
+      --code-bg-light: #0f172a;
+      --code-bg-dark: #0a0d14;
+      --code-text-light: #e2e8f0;
+      --code-text-dark: #e2e8f0;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-2: var(--surface-2-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --accent-soft: var(--accent-soft-light);
+      --amber: var(--amber-light);
+      --amber-soft: var(--amber-soft-light);
+      --green: var(--green-light);
+      --green-soft: var(--green-soft-light);
+      --red: var(--red-light);
+      --red-soft: var(--red-soft-light);
+      --code-bg: var(--code-bg-light);
+      --code-text: var(--code-text-light);
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.06);
+      --sidebar-w: 270px;
+      --header-h: 60px;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-2: var(--surface-2-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --accent-soft: var(--accent-soft-dark);
+        --amber: var(--amber-dark);
+        --amber-soft: var(--amber-soft-dark);
+        --green: var(--green-dark);
+        --green-soft: var(--green-soft-dark);
+        --red: var(--red-dark);
+        --red-soft: var(--red-soft-dark);
+        --code-bg: var(--code-bg-dark);
+        --code-text: var(--code-text-dark);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface-2: var(--surface-2-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --border: var(--border-dark);
+      --accent: var(--accent-dark);
+      --accent-soft: var(--accent-soft-dark);
+      --amber: var(--amber-dark);
+      --amber-soft: var(--amber-soft-dark);
+      --green: var(--green-dark);
+      --green-soft: var(--green-soft-dark);
+      --red: var(--red-dark);
+      --red-soft: var(--red-soft-dark);
+      --code-bg: var(--code-bg-dark);
+      --code-text: var(--code-text-dark);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-2: light-dark(var(--surface-2-light), var(--surface-2-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --amber: light-dark(var(--amber-light), var(--amber-dark));
+        --amber-soft: light-dark(var(--amber-soft-light), var(--amber-soft-dark));
+        --green: light-dark(var(--green-light), var(--green-dark));
+        --green-soft: light-dark(var(--green-soft-light), var(--green-soft-dark));
+        --red: light-dark(var(--red-light), var(--red-dark));
+        --red-soft: light-dark(var(--red-soft-light), var(--red-soft-dark));
+        --code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
+        --code-text: light-dark(var(--code-text-light), var(--code-text-dark));
+      }
+    }
+
+    :root {
+      accent-color: var(--accent);
+      scrollbar-color: var(--muted) var(--surface-2);
+    }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 99px; }
+      ::-webkit-scrollbar-track { background: var(--surface-2); }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 20px);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 20px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand > span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      min-inline-size: 36px;
+      min-block-size: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+    }
+
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .menu-btn { display: none; }
+
+    /* Theme toggle visibility matching Modern Web Guidance */
+    .theme-toggle .icon-sun,
+    .theme-toggle .icon-moon { display: none; width: 16px; height: 16px; }
+
+    @media (prefers-color-scheme: light) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) .theme-toggle .icon-sun { display: block; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .icon-moon { display: block; }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-toggle .icon-sun { display: block; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-moon { display: block; }
+
+    /* Layout Shell */
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Sidebar Scrollspy */
+    .sidebar {
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+      padding: 20px 14px 32px;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .sidebar-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0 10px 8px;
+      margin: 0;
+    }
+
+    .toc {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      scroll-target-group: auto;
+    }
+
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border-left: 3px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .toc a:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .toc a:is(:target-current, .target-current) {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .toc-sub {
+      padding-left: 24px !important;
+      font-size: 0.8rem !important;
+    }
+
+    .toc-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 10px;
+    }
+
+    .sidebar-meta {
+      margin: 16px 10px 0;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .sidebar-meta strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+    /* Main Content */
+    main {
+      padding: 28px 36px 80px;
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    section {
+      margin-bottom: 52px;
+      scroll-margin-top: calc(var(--header-h) + 20px);
+    }
+
+    section:focus { outline: none; }
+
+    /* Hero */
+    .hero {
+      padding: 32px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 16%, transparent), transparent 48%),
+        var(--surface);
+      box-shadow: var(--shadow);
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Headings */
+    h2 {
+      font-size: 1.48rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 .sec-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 24px 0 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .sec-lead {
+      color: var(--muted);
+      margin: 0 0 20px;
+      max-width: 78ch;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 { margin-top: 0; font-size: 1.02rem; }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+    /* Tags & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+
+    /* Callouts */
+    .callout {
+      padding: 15px 18px;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      margin: 16px 0;
+      font-size: 0.93rem;
+    }
+    .callout.warn {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+    .callout.danger {
+      border-left-color: var(--red);
+      background: var(--red-soft);
+    }
+    .callout.ok {
+      border-left-color: var(--green);
+      background: var(--green-soft);
+    }
+    .callout > strong:first-child { display: block; margin-bottom: 4px; }
+
+    /* SVG Flowchart container */
+    .diagram-box {
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .diagram-box svg {
+      display: block;
+      min-width: 780px;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin: 16px 0;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      color: var(--accent);
+    }
+
+    /* Accordion (Modern Web Guidance) */
+    .accordion-controls {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .accordion-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .accordion-btn:hover { background: var(--surface-2); border-color: var(--accent); }
+
+    [command="--toggle-all"][aria-expanded="true"] .expand,
+    [command="--toggle-all"][aria-expanded="false"] .collapse {
+      display: none;
+    }
+
+    .accordion details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      margin-bottom: 10px;
+      overflow: clip;
+    }
+
+    .accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 16px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .accordion summary::-webkit-details-marker { display: none; }
+
+    .accordion summary::before {
+      content: "";
+      inline-size: 14px;
+      block-size: 14px;
+      flex-shrink: 0;
+      background-color: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+
+    .accordion details[open] > summary::before { rotate: 0deg; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion summary::before { transition: rotate 0.2s; }
+    }
+
+    .accordion summary:hover { background: var(--surface-2); }
+
+    .accordion details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    .accordion details:not([open])::details-content { block-size: 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion details::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.25s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    .step-body {
+      padding: 4px 18px 18px 40px;
+      border-top: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+
+    .step-body ul { margin: 8px 0; padding-left: 20px; }
+    .step-body li { margin-bottom: 4px; }
+
+    /* Prompt Cards + Copy Button (Modern Web Guidance) */
+    .prompt-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prompt-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.93rem;
+    }
+
+    .prompt-meta {
+      padding: 10px 16px 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .prompt-body {
+      position: relative;
+      padding: 12px 16px 16px;
+    }
+
+    .copyable pre {
+      margin: 0;
+      padding: 16px 48px 16px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+
+    .copyable pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .copy {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .copyable {
+      display: flex;
+      align-items: start;
+      gap: 8px;
+    }
+    .copyable > pre { flex: 1; min-width: 0; }
+    .copyable .copy { flex: none; order: 1; }
+
+    @media (hover: hover) {
+      .copyable { display: block; position: relative; }
+      .copyable .copy {
+        position: absolute;
+        inset-block-start: 10px;
+        inset-inline-end: 10px;
+      }
+      .copyable .copy-button { opacity: 0.85; transition: opacity 0.15s, background 0.15s; }
+      .copyable:hover .copy-button,
+      .copyable:focus-within .copy-button,
+      .copyable .copy-button:focus-visible,
+      .copyable .copy-button[data-copied],
+      .copyable .copy-button[data-failed] { opacity: 1; }
+    }
+
+    .copy-button {
+      min-inline-size: 32px;
+      min-block-size: 32px;
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-button:hover { border-color: #818cf8; background: #1e293b; }
+    .copy-button:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+    .copy-button[data-copied] { border-color: #4ade80; color: #4ade80; }
+    .copy-button[data-failed] { border-color: #f87171; color: #f87171; }
+
+    .copy-button .ic-check { display: none; }
+    .copy-button[data-copied] .ic-copy { display: none; }
+    .copy-button[data-copied] .ic-check { display: block; }
+
+    .tip {
+      position: absolute;
+      inset-block-end: calc(100% + 6px);
+      inset-inline-end: 0;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .copy-button[data-copied] + .tip,
+    .copy-button[data-failed] + .tip {
+      opacity: 1;
+    }
+
+    /* Filter Chips for Prompt Bank */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .prompt-card[hidden] { display: none; }
+
+    /* Character Sheet Preview Grid */
+    .sheet-mock {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border);
+      background: var(--surface-2);
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .sheet-panel {
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .sheet-right {
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Prompt Builder */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Checklist */
+    .progress-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin: 10px 0 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #22c55e);
+      transition: width 0.25s ease;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .checklist label:has(input:checked) {
+      background: var(--green-soft);
+      border-color: color-mix(in srgb, var(--green) 40%, var(--border));
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Timeline Episodes */
+    .ep-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .ep-card h4 {
+      margin: 6px 0 10px;
+      font-size: 1rem;
+    }
+
+    .ep-beat {
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .ep-beat strong {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    /* Mobile Drawer */
+    .backdrop { display: none; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .menu-btn { display: inline-flex; }
+      .sidebar {
+        position: fixed;
+        inset: var(--header-h) auto 0 0;
+        z-index: 50;
+        width: min(300px, 85vw);
+        height: calc(100vh - var(--header-h));
+        transform: translateX(-105%);
+        transition: transform 0.22s ease;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.open {
+        display: block;
+        position: fixed;
+        inset: var(--header-h) 0 0 0;
+        z-index: 45;
+        background: rgba(0, 0, 0, 0.45);
+      }
+      main { padding: 20px 16px 64px; }
+      .hero { padding: 22px; }
+      .step-body { padding-left: 18px; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 0 12px; gap: 8px; }
+      .brand { font-size: 0.86rem; }
+      .icon-btn { padding: 0 8px; }
+      .icon-btn span.no-print { display: none; }
+      .hero { padding: 18px; }
+      .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+      .card, .ep-card, .prompt-card { min-width: 0; }
+      .copyable { flex-direction: column; }
+      .copyable .copy { order: 0; align-self: flex-end; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .copy, .filter-bar, .accordion-controls, #generator, .no-print { display: none !important; }
+      .layout { display: block; }
+      main { padding: 0; }
+      details { break-inside: avoid; }
+      .prompt-card, .card, .ep-card { box-shadow: none; break-inside: avoid; }
+      .copyable pre { padding-right: 16px; }
+    }
+    /* Visual Storytelling: Reading progress, Start/Required Badges, Screenshot Gallery, Lightbox, Wrong vs Right */
+    .reading-progress {
+      position: fixed;
+      inset-block-start: var(--header-h);
+      inset-inline-start: 0;
+      z-index: 41;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #a855f7, #ec4899);
+      pointer-events: none;
+    }
+
+    .badge-start {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.55);
+      animation: pulse-ring 2.2s infinite;
+    }
+    @keyframes pulse-ring {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
+      60% { box-shadow: 0 0 0 6px rgba(99, 102, 241, 0); }
+    }
+    .badge-must {
+      background: #be123c;
+      color: #fff;
+    }
+    .badge-opt {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px dashed var(--amber);
+    }
+
+    /* Quick Start Strip in Hero */
+    .quick-start-strip {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+      background: color-mix(in srgb, var(--accent-soft) 65%, var(--surface));
+    }
+    .quick-start-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .quick-start-head strong {
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .start-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+      transition: transform 0.15s;
+    }
+    .start-cta:hover { transform: translateY(-1px); }
+
+    .path-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .path-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .path-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .path-pill.is-start {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #fff;
+    }
+    .path-pill.is-must {
+      border-color: color-mix(in srgb, #be123c 55%, var(--border));
+    }
+    .path-pill.is-opt {
+      border-style: dashed;
+      border-color: var(--amber);
+      color: var(--amber);
+      opacity: 0.9;
+    }
+    .path-arrow { color: var(--muted); font-size: 0.75rem; }
+
+    /* Track comparison cards */
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .track-card {
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .track-card.recommended {
+      border-color: #be123c;
+      background: color-mix(in srgb, #be123c 4%, var(--surface));
+    }
+    .track-card h4 { margin: 8px 0 6px; font-size: 0.98rem; }
+    .track-card p { margin: 0; font-size: 0.87rem; color: var(--muted); }
+
+    /* Step filter controls */
+    .accordion-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .step-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .accordion details[hidden] { display: none; }
+    .accordion details.step-start {
+      border-color: #4f46e5;
+      border-width: 2px;
+    }
+    .accordion details.step-opt {
+      border-style: dashed;
+      border-color: var(--amber);
+    }
+
+    /* Wrong vs Right cards */
+    .vs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .vs-card {
+      padding: 15px 17px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .vs-card.vs-bad {
+      background: var(--red-soft);
+      border-color: color-mix(in srgb, var(--red) 40%, var(--border));
+    }
+    .vs-card.vs-good {
+      background: var(--green-soft);
+      border-color: color-mix(in srgb, var(--green) 40%, var(--border));
+    }
+    .vs-card strong { display: block; margin-bottom: 6px; font-size: 0.9rem; }
+    .vs-card ul { margin: 0; padding-left: 18px; }
+
+    /* Annotated Screenshot Cards */
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .shot-card {
+      margin: 0;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .shot-trigger {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: #0b0e14;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .shot-trigger:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .shot-trigger img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.25s ease;
+    }
+    .shot-card:hover .shot-trigger img { transform: scale(1.025); }
+    .shot-chip {
+      position: absolute;
+      inset-block-start: 8px;
+      inset-inline-start: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      font-size: 0.7rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+    .shot-zoom-hint {
+      position: absolute;
+      inset-block-end: 8px;
+      inset-inline-end: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(79, 70, 229, 0.9);
+      color: #fff;
+      font-size: 0.69rem;
+      font-weight: 700;
+    }
+    .shot-card figcaption {
+      padding: 11px 14px 13px;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .shot-card figcaption strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.86rem;
+      margin-bottom: 3px;
+    }
+    .step-shot {
+      margin-top: 12px;
+      max-width: 680px;
+    }
+
+    /* Native Lightbox Dialog */
+    dialog#lightbox {
+      width: min(1180px, 94vw);
+      max-height: 92vh;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    dialog#lightbox::backdrop {
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(4px);
+    }
+    .lb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .lb-head strong { font-size: 0.92rem; }
+    .lb-actions { display: flex; align-items: center; gap: 6px; }
+    .lb-stage {
+      background: #05070b;
+      display: grid;
+      place-items: center;
+      max-height: 70vh;
+      overflow: auto;
+    }
+    .lb-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .lb-foot {
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .lb-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .toc-tag {
+      margin-left: auto;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .toc-tag.start { background: #4f46e5; color: #fff; }
+    .toc-tag.must { background: color-mix(in srgb, #be123c 16%, transparent); color: #e11d48; }
+
+    .notepad-window {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .notepad-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .notepad-file {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .notepad-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+    .notepad-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .notepad-dots .d1 { background: #ef4444; }
+    .notepad-dots .d2 { background: #f59e0b; }
+    .notepad-dots .d3 { background: #22c55e; }
+    .notepad-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .notepad-body {
+      margin: 0;
+      padding: 22px 24px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.72;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+    .notepad-body code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    .notepad-copy-btn {
+      min-inline-size: auto;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .notepad-copy-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .notepad-copy-btn[data-copied] { border-color: var(--green); color: var(--green); }
+    .notepad-copy-btn .ic-check { display: none; }
+    .notepad-copy-btn[data-copied] .ic-copy { display: none; }
+    .notepad-copy-btn[data-copied] .ic-check { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .badge-start { animation: none; }
+    }
+    @media print {
+      .reading-progress, dialog#lightbox, .shot-zoom-hint, .quick-start-strip .start-cta { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#ringkasan">
+      <span class="brand-badge" aria-hidden="true">GF</span>
+      <span>Dokumentasi AI Drama &bull; Google Flow</span>
+    </a>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" onclick="window.print()" title="Cetak atau simpan PDF">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+        <span class="no-print">PDF</span>
+      </button>
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Ganti tema terang atau gelap">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span class="sr-only">Ganti mode warna</span>
+      </button>
+      <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="Buka daftar isi" aria-expanded="false" aria-controls="sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Daftar isi dokumentasi">
+      <p class="sidebar-title">Daftar Isi</p>
+      <nav class="toc" id="tocNav">
+        <a href="#ringkasan">Ringkasan Cepat</a>
+        <a href="#tools">Peran &amp; Perbandingan Tools</a>
+        <a href="#alur">Alur Lengkap 10 Langkah <span class="toc-tag start">Start</span></a>
+        <a href="#alur-detail" class="toc-sub">Detail &amp; Screenshot Step</a>
+        <a href="#studi-kasus">Studi Kasus: Ironi Rp500</a>
+        <a href="#bank-prompt">Bank Prompt Siap Pakai <span class="toc-tag must">Wajib</span></a>
+        <a href="#prompt-ideasi" class="toc-sub">A. Ideasi &amp; Naskah</a>
+        <a href="#prompt-ref" class="toc-sub">B. Master Reference</a>
+        <a href="#prompt-shot" class="toc-sub">C. Video Per Shot</a>
+        <a href="#prompt-revisi" class="toc-sub">D. Revisi &amp; Koreksi</a>
+        <a href="#generator">Generator Prompt Cepat</a>
+        <a href="#google-flow">Panduan Teknis Google Flow</a>
+        <a href="#character-lock" class="toc-sub">Setup Karakter Anti-Berubah</a>
+        <a href="#troubleshooting">Troubleshooting &amp; Pelajaran</a>
+        <a href="#checklist">Checklist Produksi</a>
+        <div class="toc-divider"></div>
+        <a href="#sumber">Sumber Data &amp; Akurasi</a>
+        <a href="#mode-notepad">Mode Notepad (Ringkas)</a>
+      </nav>
+
+      <div class="sidebar-meta">
+        <strong>Basis Dokumentasi</strong>
+        Disusun dari catatan tutorial resmi dan audit audio + frame layar 3 rekaman praktik (±84 menit total).
+      </div>
+    </aside>
+
+    <main>
+      <!-- HERO / RINGKASAN -->
+      <section id="ringkasan" class="hero" tabindex="-1">
+        <span class="eyebrow">Playbook Produksi &bull; Vertikal 9:16</span>
+        <h1>Panduan Lengkap Generate Video AI Drama (Series / Dracin)</h1>
+        <p>
+          Dokumentasi terstruktur dari tahap <strong>ide cerita besar</strong>, pembuatan <strong>naskah utuh multi-episode</strong>,
+          <strong>master reference karakter &amp; lokasi</strong>, pemecahan <strong>Episode &rarr; Scene &rarr; Shot</strong>,
+          hingga eksekusi dan penyambungan klip di <strong>Google Flow</strong>. Seluruh prompt, nama karakter, dialog, dan pengaturan teknis
+          diambil langsung dari catatan tutorial serta 3 video praktik.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Format Target</div>
+            <div class="kpi-value">Vertikal 9:16 (~30 dtk / eps)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Studi Kasus Live</div>
+            <div class="kpi-value">Ironi Lima Ratus Perak (3 Eps)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Model Gambar &amp; Video</div>
+            <div class="kpi-value">Nano Banana 2.1 &amp; Omni 1.1 Flash</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Estimasi Kredit Flow</div>
+            <div class="kpi-value">±15 kredit / klip video (10 dtk)</div>
+          </div>
+        </div>
+
+        <div class="quick-start-strip" aria-label="Jalur mulai cepat tanpa skip">
+          <div class="quick-start-head">
+            <strong>
+              <span class="badge badge-start">MULAI DI SINI</span>
+              Jalur Inti Tanpa Skip (8 Langkah Wajib)
+            </strong>
+            <a class="start-cta" href="#alur-detail">Langsung Mulai Langkah 1 &rarr;</a>
+          </div>
+          <div class="path-pills">
+            <a class="path-pill is-start" href="#step-1">1. Ide &amp; Eps</a>
+            <span class="path-arrow" aria-hidden="true">&rarr;</span>
+            <a class="path-pill is-must" href="#step-2">2. Durasi</a>
+            <span class="path-arrow" aria-hidden="true">&rarr;</span>
+            <a class="path-pill is-must" href="#step-3">3. Naskah Full</a>
+            <span class="path-arrow" aria-hidden="true">&rarr;</span>
+            <a class="path-pill is-must" href="#step-4">4. Breakdown</a>
+            <span class="path-arrow" aria-hidden="true">&rarr;</span>
+            <a class="path-pill is-must" href="#step-5">5. Ref Karakter</a>
+            <span class="path-arrow" aria-hidden="true">&rarr;</span>
+            <a class="path-pill is-must" href="#step-6">6. Ref Lokasi</a>
+            <span class="path-arrow" aria-hidden="true">&rarr;</span>
+            <a class="path-pill is-opt" href="#step-7">7. Item (Opsional)</a>
+            <span class="path-arrow" aria-hidden="true">&rarr;</span>
+            <a class="path-pill is-opt" href="#step-8">8. Keyframe (Opsional)</a>
+            <span class="path-arrow" aria-hidden="true">&rarr;</span>
+            <a class="path-pill is-must" href="#step-9">9. Script .md</a>
+            <span class="path-arrow" aria-hidden="true">&rarr;</span>
+            <a class="path-pill is-must" href="#step-10">10. Google Flow</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOOLS -->
+      <section id="tools" tabindex="-1">
+        <h2><span class="sec-num">01</span> Peran &amp; Perbandingan Tools</h2>
+        <p class="sec-lead">
+          Dari diskusi di <code>Ideasi Ide.mkv</code> dan praktik langsung di <code>Hands on Part 2.mkv</code>, setiap AI punya keunggulan berbeda.
+          Anda bisa menggunakan <strong>satu tool (Gemini AI)</strong> penuh saat prototyping, atau mengombinasikan Gemini + ChatGPT untuk hasil paling konsisten.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Rekomendasi Tahap</th>
+                <th>Kekuatan Utama (dari Sesi Diskusi)</th>
+                <th>Catatan Praktis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Gemini AI</strong><br><span class="badge badge-accent">Ideasi &amp; Naskah</span></td>
+                <td>Langkah 1–3 (Ide besar, sinopsis, premis, naskah full)<br><small>Juga dipakai penuh di sesi Hands-On (mode <code>Flash</code> &amp; tool <code>Images</code> 9:16)</small></td>
+                <td>Terhubung ekosistem riset Google sehingga <strong>riset ide cerita &amp; deep dive</strong> jauh lebih tajam dibanding ChatGPT.</td>
+                <td>Sangat cepat untuk merancang premis, hook/cliffhanger, dan sheet karakter vertikal <code>9:16</code> langsung dalam 1 thread.</td>
+              </tr>
+              <tr>
+                <td><strong>ChatGPT</strong><br><span class="badge badge-green">Visual &amp; Script</span></td>
+                <td>Langkah 4–10 per episode (breakdown, image reference, prompting script)</td>
+                <td>Unggul untuk konsistensi format <strong>prompting script</strong> dan pembuatan gambar aset referensi/detail properti.</td>
+                <td>Contoh di diskusi <code>Ideasi Ide.mkv</code>: serial <em>Suamiku Bukan Orang Biasa</em> (multi-episode 90 dtk/eps) &amp; <em>Ayah Sewaan Rp37.000</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Google Flow</strong><br><span class="badge badge-amber">Video Generator</span></td>
+                <td>Langkah 10 (Create Character, Generate Video per shot, Scene Builder)</td>
+                <td>Mendukung karakter terdaftar (<code>Create Character</code>), referensi multi-gambar di <strong>Omni 1.1 Flash</strong>, dan suara/dialog bahasa Indonesia.</td>
+                <td>Hindari <code>Veo 3.1 Quality</code> bila memakai &gt;3 referensi karena batas maksimalnya hanya 3 gambar referensi.</td>
+              </tr>
+              <tr>
+                <td><strong>CapCut / Editor Lain</strong><br><span class="badge badge-red">Finishing</span></td>
+                <td>Pasca-produksi (opsional, sangat disarankan)</td>
+                <td>Mengatasi inkonsistensi visual, memangkas jeda kosong, menambah SFX, musik latar, transisi halus, dan subtitle.</td>
+                <td>Lebih fleksibel daripada <code>Scenes</code> bawaan Flow jika hasil antar klip belum mulus.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Prinsip Emas Konsistensi Cerita</strong>
+          Selalu hasilkan <strong>Naskah Full Total Episode</strong> sekaligus di awal (misal langsung 3, 5, atau 10 episode dalam satu generasi).
+          Jangan membuat naskah satu episode per satu episode di chat terpisah karena AI cenderung mengubah konsep, sifat karakter, dan alur cerita.
+        </div>
+
+        <figure class="shot-card step-shot" style="max-width:760px;">
+          <button type="button" class="shot-trigger" data-lightbox-src="assets/05_chatgpt_scene_multi_ep.jpg" data-lightbox-title="Contoh ChatGPT — Pembagian Scene &amp; Durasi Multi-Episode" data-lightbox-caption="Tangkapan dari Ideasi Ide.mkv (13:45). Menunjukkan bagaimana ChatGPT merapikan durasi per scene (Scene 1–4 @ 20–23 detik) untuk serial Suamiku Bukan Orang Biasa.">
+            <img src="assets/05_chatgpt_scene_multi_ep.jpg" alt="Screenshot ChatGPT membagi scene dan durasi serial AI drama multi-episode" loading="lazy">
+            <span class="shot-chip">Ideasi Ide &bull; 13:45</span>
+            <span class="shot-zoom-hint">Perbesar</span>
+          </button>
+          <figcaption>
+            <strong>Contoh Nyata: Diskusi ChatGPT untuk Serial Multi-Episode</strong>
+            Terlihat pembagian durasi Scene 1–4 (20–23 detik) agar pacing dialog tetap natural &amp; tidak terburu-buru. Klik gambar untuk memperbesar.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ALUR 10 LANGKAH -->
+      <section id="alur" tabindex="-1">
+        <h2><span class="sec-num">02</span> Alur Lengkap 10 Langkah</h2>
+        <p class="sec-lead">
+          Berikut peta visual workflow produksi AI Drama. Perhatikan pemisahan fase <strong>Global Seri (Langkah 1–3)</strong> dan fase
+          <strong>Per Episode (Langkah 4–10)</strong> agar AI tetap fokus dalam satu konteks.
+        </p>
+
+        <div class="diagram-box" role="img" aria-label="Diagram alur 10 langkah pembuatan video AI Drama dari ideasi hingga generate video Google Flow">
+          <svg viewBox="0 0 980 265" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366f1"/>
+              </marker>
+            </defs>
+            <!-- Group backdrops -->
+            <rect x="10" y="12" width="372" height="106" rx="12" fill="#4f46e5" fill-opacity="0.09" stroke="#6366f1" stroke-dasharray="5 4"/>
+            <text x="24" y="31" font-size="11" font-weight="700" fill="#6366f1">FASE GLOBAL SERI (1X UNTUK SEMUA EPISODE • GEMINI AI)</text>
+
+            <rect x="398" y="12" width="572" height="240" rx="12" fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-dasharray="5 4"/>
+            <text x="412" y="31" font-size="11" font-weight="700" fill="#10b981">FASE PER 1 EPISODE (ULANGI PER EPISODE • CHATGPT / GEMINI &rarr; GOOGLE FLOW)</text>
+
+            <!-- Row 1: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -->
+            <g font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">
+              <!-- 1 -->
+              <rect x="24" y="46" width="104" height="58" rx="9" fill="#4f46e5"/>
+              <text x="76" y="68" fill="#e0e7ff" font-weight="700" font-size="10">LANGKAH 1</text>
+              <text x="76" y="84" fill="#fff" font-weight="700">Ide Besar &amp;</text>
+              <text x="76" y="97" fill="#fff" font-weight="700">Jumlah Eps</text>
+              <line x1="128" y1="75" x2="144" y2="75" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
+              <!-- 2 -->
+              <rect x="148" y="46" width="104" height="58" rx="9" fill="#4f46e5"/>
+              <text x="200" y="68" fill="#e0e7ff" font-weight="700" font-size="10">LANGKAH 2</text>
+              <text x="200" y="84" fill="#fff" font-weight="700">Durasi &amp;</text>
+              <text x="200" y="97" fill="#fff" font-weight="700">Timecode</text>
+              <line x1="252" y1="75" x2="268" y2="75" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
+              <!-- 3 -->
+              <rect x="272" y="46" width="98" height="58" rx="9" fill="#4f46e5"/>
+              <text x="321" y="68" fill="#e0e7ff" font-weight="700" font-size="10">LANGKAH 3</text>
+              <text x="321" y="84" fill="#fff" font-weight="700">Naskah Full</text>
+              <text x="321" y="97" fill="#fff" font-weight="700">Total Eps</text>
+              <line x1="370" y1="75" x2="412" y2="75" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
+              <!-- 4 -->
+              <rect x="416" y="46" width="166" height="58" rx="9" fill="#0f766e"/>
+              <text x="499" y="68" fill="#ccfbf1" font-weight="700" font-size="10">LANGKAH 4</text>
+              <text x="499" y="84" fill="#fff" font-weight="700">Breakdown Naskah</text>
+              <text x="499" y="97" fill="#ccfbf1" font-size="10">Copy 1 episode saja</text>
+              <line x1="582" y1="75" x2="600" y2="75" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
+              <!-- 5 -->
+              <rect x="604" y="46" width="166" height="58" rx="9" fill="#0f766e"/>
+              <text x="687" y="68" fill="#ccfbf1" font-weight="700" font-size="10">LANGKAH 5</text>
+              <text x="687" y="84" fill="#fff" font-weight="700">Master Ref Karakter</text>
+              <text x="687" y="97" fill="#ccfbf1" font-size="10">Sheet 3-panel 9:16</text>
+              <line x1="770" y1="75" x2="788" y2="75" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
+              <!-- 6 -->
+              <rect x="792" y="46" width="164" height="58" rx="9" fill="#0f766e"/>
+              <text x="874" y="68" fill="#ccfbf1" font-weight="700" font-size="10">LANGKAH 6</text>
+              <text x="874" y="84" fill="#fff" font-weight="700">Master Ref Lokasi</text>
+              <text x="874" y="97" fill="#ccfbf1" font-size="10">Latar tempat utama</text>
+
+              <!-- Down connector 6 -> 7 -->
+              <path d="M 874 104 L 874 134 L 499 134 L 499 152" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
+
+              <!-- Row 2 inside Per Episode: 7 -> 8 -> 9 -> 10 -->
+              <!-- 7 -->
+              <rect x="416" y="156" width="124" height="72" rx="9" fill="#334155" stroke="#94a3b8" stroke-dasharray="4 3"/>
+              <text x="478" y="177" fill="#fde68a" font-weight="700" font-size="9.5">LANGKAH 7 • OPSIONAL</text>
+              <text x="478" y="196" fill="#fff" font-weight="700">Detail Item</text>
+              <text x="478" y="211" fill="#cbd5e1" font-size="9.5">UGC / Ads / Properti</text>
+              <line x1="540" y1="192" x2="554" y2="192" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
+              <!-- 8 -->
+              <rect x="558" y="156" width="122" height="72" rx="9" fill="#334155" stroke="#94a3b8" stroke-dasharray="4 3"/>
+              <text x="619" y="177" fill="#fde68a" font-weight="700" font-size="9.5">LANGKAH 8 • OPSIONAL</text>
+              <text x="619" y="196" fill="#fff" font-weight="700">Generate</text>
+              <text x="619" y="211" fill="#fff" font-weight="700">Keyframe</text>
+              <line x1="680" y1="192" x2="694" y2="192" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
+              <!-- 9 -->
+              <rect x="698" y="156" width="126" height="72" rx="9" fill="#0f766e"/>
+              <text x="761" y="177" fill="#ccfbf1" font-weight="700" font-size="9.5">LANGKAH 9</text>
+              <text x="761" y="196" fill="#fff" font-weight="700">Prompt Script</text>
+              <text x="761" y="211" fill="#ccfbf1" font-size="9.5">Eps &rarr; Scene &rarr; Shot</text>
+              <line x1="824" y1="192" x2="838" y2="192" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
+              <!-- 10 -->
+              <rect x="842" y="156" width="114" height="72" rx="9" fill="#b45309"/>
+              <text x="899" y="177" fill="#fef3c7" font-weight="700" font-size="9.5">LANGKAH 10</text>
+              <text x="899" y="196" fill="#fff" font-weight="700">Google Flow</text>
+              <text x="899" y="211" fill="#fef3c7" font-size="9.5">Gen Video / Shot</text>
+            </g>
+
+            <!-- Summary Note bottom left -->
+            <rect x="10" y="138" width="372" height="114" rx="12" fill="#f59e0b" fill-opacity="0.1" stroke="#f59e0b"/>
+            <text x="26" y="162" font-size="11.5" font-weight="700" fill="#d97706">HIERARKI PROMPT WAJIB</text>
+            <text x="26" y="185" font-size="12.5" font-weight="700" fill="#6366f1">Episode  &rarr;  Scene  &rarr;  Shot (1 klip / generate)</text>
+            <text x="26" y="209" font-size="10.5" fill="currentColor" opacity="0.82">• Jangan paste seluruh shot 1 episode sekaligus.</text>
+            <text x="26" y="226" font-size="10.5" fill="currentColor" opacity="0.82">• Flow memotong output jadi ±10 dtk bila digabung.</text>
+            <text x="26" y="242" font-size="10.5" fill="currentColor" opacity="0.82">• Gabung akhir via Scene Builder atau CapCut.</text>
+          </svg>
+        </div>
+
+        <div class="track-grid">
+          <div class="track-card recommended">
+            <span class="badge badge-must">Jalur Cepat • 8 Langkah Wajib</span>
+            <h4>Pemula / Uji Coba Pertama (Tanpa Skip Inti)</h4>
+            <p>Mulai dari <strong>Langkah 1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 5 &rarr; 6 &rarr; 9 &rarr; 10</strong>. Langkah 7 (Detail Item) dan 8 (Keyframe) boleh dilewati dulu untuk mempercepat produksi episode pertama.</p>
+          </div>
+          <div class="track-card">
+            <span class="badge badge-opt">Jalur Lengkap • 10 Langkah</span>
+            <h4>Konten Iklan / UGC Ads / Sinematik Maksimal</h4>
+            <p>Jalankan seluruh <strong>10 langkah termasuk Langkah 7 &amp; 8</strong> bila ada produk brand wajib tampil akurat (UGC/Ads) atau adegan butuh keyframe komposisi khusus.</p>
+          </div>
+        </div>
+
+        <div id="alur-detail" class="accordion" aria-label="Detail langkah 1 sampai 10">
+          <div class="accordion-controls">
+            <div class="step-filter-group" role="group" aria-label="Filter jalur langkah">
+              <button type="button" class="filter-btn" data-step-filter="all" aria-pressed="true">Semua (10)</button>
+              <button type="button" class="filter-btn" data-step-filter="must" aria-pressed="false">Hanya WAJIB (8)</button>
+              <button type="button" class="filter-btn" data-step-filter="opt" aria-pressed="false">Opsional (2)</button>
+            </div>
+            <button type="button" class="accordion-btn" commandfor="alur-steps" command="--toggle-all" aria-expanded="false">
+              <span class="expand">Buka Semua Langkah</span>
+              <span class="collapse">Tutup Semua Langkah</span>
+            </button>
+          </div>
+          <div id="alur-steps" class="accordion">
+            <details id="step-1" class="step-start" data-req="must" open>
+              <summary><span class="badge badge-start">MULAI</span> <span class="badge badge-must">WAJIB</span> <span>Langkah 1 &mdash; Ide Cerita (Ideasi) Besar &amp; Jumlah Episode</span></summary>
+              <div class="step-body">
+                <ul>
+                  <li>Tentukan <strong>ide cerita besar</strong>, <strong>sinopsis</strong>, <strong>premis</strong>, <strong>jumlah karakter</strong>, dan <strong>latar tempat / lokasi</strong>.</li>
+                  <li><strong>Langsung deklarasikan jumlah episode</strong> (contoh: 3 episode atau 5 episode) agar struktur konflik terbagi rapi sejak awal.</li>
+                  <li><em>Saran:</em> gunakan <strong>Gemini AI (Deep Dive / Flash)</strong> untuk riset premis dan konflik yang relatable.</li>
+                </ul>
+                <div class="shot-grid">
+                  <figure class="shot-card">
+                    <button type="button" class="shot-trigger" data-lightbox-src="assets/01_ideasi_awal_gemini.jpg" data-lightbox-title="Langkah 1 — Input Ide Cerita Awal di Gemini AI" data-lightbox-caption="Tangkapan langsung dari Hands on Part 2.mkv (00:50). Ide konflik sederhana diketik langsung di mode Gemini Flash.">
+                      <img src="assets/01_ideasi_awal_gemini.jpg" alt="Screenshot mengetik ide cerita awal di Gemini AI" loading="lazy">
+                      <span class="shot-chip">Part 2 &bull; 00:50</span>
+                      <span class="shot-zoom-hint">Perbesar</span>
+                    </button>
+                    <figcaption><strong>1a. Ketik Ide Konflik Awal</strong>Gunakan Gemini AI mode <code>Flash</code> untuk mengembangkan ide cerita sehari-hari.</figcaption>
+                  </figure>
+                  <figure class="shot-card">
+                    <button type="button" class="shot-trigger" data-lightbox-src="assets/02_sinopsis_premis.jpg" data-lightbox-title="Langkah 1 — Output Premis &amp; Sinopsis + Prompt Karakter/Lokasi" data-lightbox-caption="Tangkapan langsung dari Hands on Part 2.mkv (03:15). Premis dan sinopsis terbentuk utuh, lalu lanjut menentukan jumlah karakter &amp; lokasi.">
+                      <img src="assets/02_sinopsis_premis.jpg" alt="Screenshot output Premis dan Sinopsis di Gemini AI" loading="lazy">
+                      <span class="shot-chip">Part 2 &bull; 03:15</span>
+                      <span class="shot-zoom-hint">Perbesar</span>
+                    </button>
+                    <figcaption><strong>1b. Premis &amp; Sinopsis &rarr; Kunci Karakter</strong>Langsung lanjut mengetik <em>&ldquo;Tentukan Jumlah Character, Penentuan Latar Tempat / Lokasi&rdquo;</em>.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </details>
+            <details id="step-2" data-req="must">
+              <summary><span class="badge badge-must">WAJIB</span> <span>Langkah 2 &mdash; Penentuan Durasi Waktu Setiap Episode</span></summary>
+              <div class="step-body">
+                <ul>
+                  <li>Tentukan target durasi per episode secara eksplisit (contoh studi kasus: <strong>30 detik per episode</strong>; contoh diskusi: 90 detik per episode).</li>
+                  <li>Tujuannya agar AI otomatis menyusun <strong>timecode</strong> (misal <code>00:00 – 00:03</code>, <code>00:03 – 00:10</code>) yang menjadi patokan panjang dialog dan shot.</li>
+                </ul>
+                <figure class="shot-card step-shot">
+                  <button type="button" class="shot-trigger" data-lightbox-src="assets/03_latar_lokasi.jpg" data-lightbox-title="Langkah 2 — Latar Lokasi Bottle Episode &amp; Pembagian Waktu" data-lightbox-caption="Tangkapan dari Hands on Part 2.mkv (04:45). Konsep ruang terbatas (bottle episode) memperketat emosi sekaligus memudahkan konsistensi visual 1 lokasi.">
+                    <img src="assets/03_latar_lokasi.jpg" alt="Screenshot penentuan latar lokasi bottle episode minimarket di Gemini AI" loading="lazy">
+                    <span class="shot-chip">Part 2 &bull; 04:45</span>
+                    <span class="shot-zoom-hint">Perbesar</span>
+                  </button>
+                  <figcaption><strong>Kunci Konsep Ruang Terbatas (Bottle Episode)</strong>1 lokasi utama yang detail (dimensi ruang, visual lampu neon, dan atmosfer suara) menjaga konsistensi antar episode.</figcaption>
+                </figure>
+              </div>
+            </details>
+            <details id="step-3" data-req="must">
+              <summary><span class="badge badge-must">WAJIB</span> <span>Langkah 3 &mdash; Naskah Full Total Episode (+ Hook &amp; Cliffhanger)</span></summary>
+              <div class="step-body">
+                <ul>
+                  <li>Buat <strong>naskah lengkap seluruh episode dalam satu kali generate</strong> (hindari generate terpisah per episode agar tidak inkonsisten).</li>
+                  <li>Pada praktik hands-on, tim meminta <strong>Hook dan Cliffhanger setiap episode</strong> terlebih dahulu lalu memasukkannya ke naskah full total episode.</li>
+                </ul>
+                <figure class="shot-card step-shot">
+                  <button type="button" class="shot-trigger" data-lightbox-src="assets/04_naskah_full.jpg" data-lightbox-title="Langkah 3 — Naskah Lengkap Ironi Lima Ratus Perak" data-lightbox-caption="Tangkapan dari Hands on Part 2.mkv (09:30). Seluruh 3 episode (total ~90 detik), 4 karakter, dan latar minimarket dikunci dalam 1 naskah utuh.">
+                    <img src="assets/04_naskah_full.jpg" alt="Screenshot Naskah Lengkap Ironi Lima Ratus Perak di Gemini AI" loading="lazy">
+                    <span class="shot-chip">Part 2 &bull; 09:30</span>
+                    <span class="shot-zoom-hint">Perbesar</span>
+                  </button>
+                  <figcaption><strong>Naskah Full 3 Episode Sekaligus</strong>Perhatikan header otomatis memuat Format, Total Durasi (~90 detik), daftar 4 karakter, dan timecode <code>[HOOK]</code>.</figcaption>
+                </figure>
+              </div>
+            </details>
+            <details id="step-4" data-req="must">
+              <summary><span class="badge badge-must">WAJIB</span> <span>Langkah 4 &mdash; Breakdown Naskah per Episode</span></summary>
+              <div class="step-body">
+                <ul>
+                  <li>Mulai dari sini, <strong>kerjakan per 1 episode</strong> (copy-paste naskah Episode 1 saja dulu, baru lanjut Episode 2 dst.) supaya AI tetap fokus.</li>
+                  <li>Output breakdown berisi: <em>Durasi Target</em>, <em>Fokus Babak</em> (mis. Exposition &amp; Inciting Incident), <em>Karakter Terlibat</em>, <em>Kebutuhan Wardrobe</em>, properti, dan kebutuhan teknis shot.</li>
+                </ul>
+              </div>
+            </details>
+            <details id="step-5" data-req="must">
+              <summary><span class="badge badge-must">WAJIB</span> <span>Langkah 5 &mdash; Generate Master Reference Character</span></summary>
+              <div class="step-body">
+                <ul>
+                  <li>Generate gambar referensi untuk <strong>semua karakter</strong> yang terlibat (contoh: Rian, Tari, Pak Budi, Irfan) dalam rasio vertikal <strong><code>9:16</code></strong>.</li>
+                </ul>
+                <div class="sheet-mock" aria-label="Tata letak Character Reference Sheet 9:16">
+                  <div class="sheet-panel">FULL-BODY VIEW<br><small>Postur, kostum lengkap, sepatu, tas/atribut</small></div>
+                  <div class="sheet-right">
+                    <div class="sheet-panel">HEADSHOTS — MOODS<br><small>3 ekspresi (mis. Lelah, Marah, Kalah)</small></div>
+                    <div class="sheet-panel">DETAIL / WARDROBE CLOSE-UP<br><small>ID card, nametag, lanyard, prop tangan</small></div>
+                  </div>
+                </div>
+                <figure class="shot-card step-shot">
+                  <button type="button" class="shot-trigger" data-lightbox-src="assets/06_prompt_ref_rian.jpg" data-lightbox-title="Langkah 5 — Prompt Konsistensi AI Karakter Rian" data-lightbox-caption="Tangkapan dari Hands on Part 2.mkv (12:45). Template prompt bahasa Inggris photorealistic untuk mengunci wajah, rambut basah, kemeja biru kusut, dan ransel hitam.">
+                    <img src="assets/06_prompt_ref_rian.jpg" alt="Screenshot prompt konsistensi karakter Rian di Gemini AI" loading="lazy">
+                    <span class="shot-chip">Part 2 &bull; 12:45</span>
+                    <span class="shot-zoom-hint">Perbesar</span>
+                  </button>
+                  <figcaption><strong>Prompt Bahasa Inggris Verbatim untuk Rian</strong>Lihat detail gaya bahasa tubuh &amp; ekspresi yang dikunci tepat sebelum prompt image generation dibuat.</figcaption>
+                </figure>
+              </div>
+            </details>
+            <details id="step-6" data-req="must">
+              <summary><span class="badge badge-must">WAJIB</span> <span>Langkah 6 &mdash; Generate Master Reference Lokasi / Latar Tempat</span></summary>
+              <div class="step-body">
+                <ul>
+                  <li>Generate gambar referensi lokasi utama (pada studi kasus dipakai 1 lokasi utama Area Kasir Minimarket 24 Jam).</li>
+                  <li>Format collage lokasi di layar praktik memuat: <em>Main Large Image (Full-Location View)</em>, beberapa sudut kamera, dan <em>Detail Close-up</em> (mesin POS, rak permen, pintu kaca).</li>
+                </ul>
+                <figure class="shot-card step-shot">
+                  <button type="button" class="shot-trigger" data-lightbox-src="assets/07_galeri_master_ref.jpg" data-lightbox-title="Langkah 6 — Galeri Lengkap Master Reference di Google Flow" data-lightbox-caption="Tangkapan dari Hands on Part 2.mkv (36:10). Seluruh 4 sheet karakter (Irfan, Pak Budi, Tari, Rian), 1 sheet lokasi minimarket, dan 3 keyframe sudah siap di dalam project.">
+                    <img src="assets/07_galeri_master_ref.jpg" alt="Screenshot galeri 4 karakter sheet, 1 lokasi minimarket, dan keyframe di Google Flow" loading="lazy">
+                    <span class="shot-chip">Part 2 &bull; 36:10</span>
+                    <span class="shot-zoom-hint">Perbesar</span>
+                  </button>
+                  <figcaption><strong>Hasil Akhir Semua Aset Siap Masuk Produksi</strong>4 Character Reference (Irfan, Pak Budi, Tari, Rian) + 1 Master Reference Lokasi di 1 project Google Flow.</figcaption>
+                </figure>
+              </div>
+            </details>
+            <details id="step-7" class="step-opt" data-req="opt">
+              <summary><span class="badge badge-opt">OPSIONAL • BOLEH SKIP</span> <span>Langkah 7 &mdash; Detail Item / Properti Khusus</span></summary>
+              <div class="step-body">
+                <ul>
+                  <li>Wajib dipakai <strong>hanya jika</strong> cerita bergantung pada barang spesifik (koper tertentu, laptop merek tertentu, mobil, atau <strong>produk UGC / iklan / Ads</strong>).</li>
+                  <li>Untuk drama sederhana tanpa brand placement, <strong>lewati langkah ini</strong> dan lanjut ke Langkah 9.</li>
+                </ul>
+              </div>
+            </details>
+            <details id="step-8" class="step-opt" data-req="opt">
+              <summary><span class="badge badge-opt">OPSIONAL • BOLEH SKIP</span> <span>Langkah 8 &mdash; Generate Keyframe</span></summary>
+              <div class="step-body">
+                <ul>
+                  <li>Berfungsi sebagai patokan adegan awal tiap shot agar visual lebih konsisten di Google Flow.</li>
+                  <li>Pada praktik hands-on, tim mencoba generate keyframe namun menandainya <strong>opsional</strong> — jika memakan waktu atau keyframe justru berbeda baju dari referensi karakter, <strong>langsung lewati ke Langkah 9</strong>.</li>
+                </ul>
+              </div>
+            </details>
+            <details id="step-9" data-req="must">
+              <summary><span class="badge badge-must">WAJIB</span> <span>Langkah 9 &mdash; Prompting Script Setiap Episode (Episode &rarr; Scene &rarr; Shot)</span></summary>
+              <div class="step-body">
+                <ul>
+                  <li>Minta AI memecah episode menjadi hierarki <strong>Episode &rarr; Scene &rarr; Shot</strong> beserta timecode, <em>Format/Aspek Rasio (9:16)</em>, <em>Visual Prompt (bahasa Inggris)</em>, <em>Camera Movement</em>, serta <em>Audio, SFX &amp; Dialogue (bahasa Indonesia)</em>.</li>
+                  <li><strong>Wajib Kunci Lokasi &amp; Anti-Mirroring:</strong> jika 1 episode tidak berpindah tempat, cantumkan blok <strong>Location &amp; Blocking Lock</strong> (<code>screen-left</code> / <code>screen-right</code>, arah hadap, anchor background) di setiap shot.</li>
+                  <li><strong>Tips dari rekaman:</strong> ekspor ke file <strong><code>.md</code></strong> (contoh: <code>prompt_script_episode_1.md</code>) dan buka di VS Code supaya mudah copy-paste per shot.</li>
+                </ul>
+                <div class="shot-grid">
+                  <figure class="shot-card">
+                    <button type="button" class="shot-trigger" data-lightbox-src="assets/08_prompt_script_ep1.jpg" data-lightbox-title="Langkah 9a — Output Prompt Script Shot 5 Cliffhanger di Gemini" data-lightbox-caption="Tangkapan dari Hands on Part 2.mkv (23:55). Struktur rapi berisi Format 9:16, Visual Prompt EN, Camera Movement, dan Dialog + SFX Indonesia.">
+                      <img src="assets/08_prompt_script_ep1.jpg" alt="Screenshot output Prompt Script Shot 5 Cliffhanger di Gemini AI" loading="lazy">
+                      <span class="shot-chip">Part 2 &bull; 23:55</span>
+                      <span class="shot-zoom-hint">Perbesar</span>
+                    </button>
+                    <figcaption><strong>9a. Format Shot di Gemini AI</strong>Visual Prompt berbahasa Inggris, dialog tetap bahasa Indonesia agar lip-sync natural.</figcaption>
+                  </figure>
+                  <figure class="shot-card">
+                    <button type="button" class="shot-trigger" data-lightbox-src="assets/09_vscode_md_shot.jpg" data-lightbox-title="Langkah 9b — File prompt_script_episode_1.md di VS Code" data-lightbox-caption="Tangkapan dari Hands on Part 2.mkv (54:30). Blok Shot 4 di-highlight lalu di-copy satu per satu ke Google Flow — jauh lebih rapi dan minim salah paste.">
+                      <img src="assets/09_vscode_md_shot.jpg" alt="Screenshot file prompt_script_episode_1.md dibuka di VS Code dengan Shot 4 terseleksi" loading="lazy">
+                      <span class="shot-chip">Part 2 &bull; 54:30</span>
+                      <span class="shot-zoom-hint">Perbesar</span>
+                    </button>
+                    <figcaption><strong>9b. Copy-Paste Per Shot dari VS Code</strong>Simpan sebagai <code>.md</code> agar mudah memilih blok Shot 1–5 satu per satu.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </details>
+            <details id="step-10" data-req="must">
+              <summary><span class="badge badge-must">WAJIB</span> <span>Langkah 10 &mdash; Generate Video di Google Flow</span></summary>
+              <div class="step-body">
+                <ul>
+                  <li>Daftarkan semua gambar karakter lewat fitur <strong>Create Character</strong> di Google Flow (+ isi <code>Character info</code>!).</li>
+                  <li>Untuk tiap shot, masukkan: <strong>Prompt 1 Shot + Continuity Lock + Identity &amp; Wardrobe Lock + Character chip yang tampil + Master Ref Lokasi yang sama + [Detail Item / Keyframe]</strong>.</li>
+                  <li>Sambungkan semua klip hasil generate memakai fitur <strong>Scenes</strong> di Google Flow atau download lalu edit rapi di <strong>CapCut</strong>.</li>
+                </ul>
+                <p style="margin:6px 0 0;"><a href="#google-flow"><strong>Lihat screenshot lengkap praktik Google Flow di Bagian 06 &rarr;</strong></a></p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="callout ok">
+          <strong>Ringkasan Perbedaan Alur Teori vs Urutan Praktik Hands-On</strong>
+          Di catatan <code>Tutorial Generate Video Ai Drama.txt</code>, alur praktik yang dijalankan di Gemini AI disederhanakan menjadi 8 langkah:
+          (1) Ide cerita &rarr; (2) Sinopsis &amp; Premis &rarr; (3) Jumlah Karakter &amp; Lokasi &rarr; (4) Hook &amp; Cliffhanger (dimasukkan ke full naskah) &rarr; (5) Naskah Full Total Episode &rarr; (6) Master Reference Character &rarr; (7) Master Reference Lokasi &rarr; (8) Prompting Script per Episode. Baru kemudian masuk ke Google Flow.
+        </div>
+      </section>
+
+      <!-- STUDI KASUS -->
+      <section id="studi-kasus" tabindex="-1">
+        <h2><span class="sec-num">03</span> Studi Kasus Nyata: &ldquo;Ironi Lima Ratus Perak&rdquo;</h2>
+        <p class="sec-lead">
+          Ini adalah proyek nyata yang dibuat dari nol sampai video jadi dalam rekaman <code>Hands on Part 2.mkv</code>.
+          Konsepnya memakai <strong>ruang terbatas (bottle episode)</strong> di area kasir minimarket 24 jam agar efisien dan menekan biaya/referensi lokasi.
+        </p>
+
+        <div class="grid-2" style="margin-bottom: 18px;">
+          <div class="card">
+            <h3>Premis</h3>
+            <p>Seorang pekerja kantoran yang kelelahan dan seorang kasir minimarket yang tertekan berselisih sengit hanya karena uang kembalian lima ratus rupiah diganti permen, memicu ledakan amarah yang membongkar rasa frustrasi hidup mereka masing-masing.</p>
+          </div>
+          <div class="card">
+            <h3>Latar Lokasi Utama (Bottle Episode)</h3>
+            <ul>
+              <li><strong>Lokasi:</strong> Area Kasir Minimarket 24 Jam di kawasan perkantoran padat.</li>
+              <li><strong>Titik Spesifik:</strong> Lorong sempit meja kasir nomor satu, berhadapan rak permen, baterai, dan rokok.</li>
+              <li><strong>Atmosfer Visual:</strong> Lampu neon putih terlalu terang, lantai keramik ada jejak sepatu basah sisa gerimis.</li>
+              <li><strong>Atmosfer Auditori:</strong> <em>Beep</em> pemindai barcode, dengung kulkas minuman, jingle pintu otomatis, dengung lalu lintas di luar kaca.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Daftar 4 Karakter Utama (Master Reference 9:16)</h3>
+        <div class="grid-4" style="margin-bottom: 20px;">
+          <div class="card">
+            <span class="badge badge-accent">Protagonis</span>
+            <h3 style="margin-top:8px;">Rian (27)</h3>
+            <p>Karyawan swasta, kemeja biru muda kusut lengan digulung, rambut agak basah gerimis, tas ransel laptop hitam, ID card kantor.</p>
+            <p><small><strong>Moods Sheet:</strong> Exhausted, Angry/Tense, Defeated.</small></p>
+          </div>
+          <div class="card">
+            <span class="badge badge-amber">Kasir</span>
+            <h3 style="margin-top:8px;">Tari (22)</h3>
+            <p>Kasir minimarket, polo shirt seragam merah-biru, celana hitam, celemek biru tua, nametag &amp; lanyard, kantung mata lelah.</p>
+            <p><small><strong>Moods Sheet:</strong> Exhausted, Stressed/Defensive, Overwhelmed/Tearful.</small></p>
+          </div>
+          <div class="card">
+            <span class="badge badge-red">Pemicu Antrean</span>
+            <h3 style="margin-top:8px;">Pak Budi (45)</h3>
+            <p>Bapak-bapak jaket hijau tua usang, menenteng helm dan kantong plastik obat dari apotek, ekspresi terburu-buru.</p>
+            <p><small><strong>Moods Sheet:</strong> Tired/Rushed, Impatient/Angry, Mumbling/Annoyed.</small></p>
+          </div>
+          <div class="card">
+            <span class="badge badge-green">Supervisor</span>
+            <h3 style="margin-top:8px;">Irfan (29)</h3>
+            <p>Kepala toko (SPV), seragam merah-biru rapi bercelemek biru tua, badge <code>SPV SUPERVISOR</code> &amp; ID lanyard.</p>
+            <p><small><strong>Moods Sheet:</strong> Calm/Observant, Authoritative, Diplomatic/Reassuring.</small></p>
+          </div>
+        </div>
+
+        <h3>Peta Posisi Karakter &amp; Aturan 180&deg; (Anti-Mirroring)</h3>
+        <div class="card" style="margin-bottom:20px;">
+          <p style="margin-top:0; font-size:0.92rem; color:var(--muted);">
+            Selama <strong>1 episode tidak berpindah tempat</strong>, kunci posisi kamera di <strong>satu sisi garis imajiner (aturan 180&deg;)</strong>.
+            Sebutkan sisi frame (<code>screen-left</code> / <code>screen-right</code>), arah hadap, dan <em>anchor background</em> di setiap shot agar AI tidak menukar posisi karakter kiri-kanan (<em>mirroring</em>) atau mengganti latar belakang.
+          </p>
+          <div class="diagram-box" style="margin:10px 0 12px; box-shadow:none;" role="img" aria-label="Peta blocking 180 derajat studi kasus minimarket">
+            <svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg" style="min-width:600px;">
+              <!-- Room / Background -->
+              <rect x="20" y="16" width="780" height="188" rx="14" fill="#6366f1" fill-opacity="0.06" stroke="#6366f1" stroke-opacity="0.45"/>
+              <!-- Back wall labels -->
+              <rect x="38" y="30" width="210" height="34" rx="7" fill="#334155"/>
+              <text x="143" y="51" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="700">ANCHOR KIRI: Rak Rokok &amp; Baterai</text>
+              <rect x="572" y="30" width="210" height="34" rx="7" fill="#334155"/>
+              <text x="677" y="51" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="700">ANCHOR KANAN: Antrean &amp; Pintu Kaca</text>
+              <!-- Counter desk -->
+              <rect x="295" y="48" width="44" height="118" rx="6" fill="#64748b"/>
+              <text x="317" y="110" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="10" font-weight="700" transform="rotate(-90 317 110)">MEJA KASIR + POS</text>
+              <!-- 180 line -->
+              <line x1="60" y1="108" x2="760" y2="108" stroke="#ef4444" stroke-width="2" stroke-dasharray="7 5"/>
+              <text x="515" y="99" fill="#ef4444" font-family="system-ui, sans-serif" font-size="10" font-weight="700">GARIS 180&deg; (JANGAN SEBERANGI!)</text>
+              <!-- Tari (Screen Left) -->
+              <circle cx="220" cy="108" r="24" fill="#d97706"/>
+              <text x="220" y="112" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Tari</text>
+              <text x="220" y="150" text-anchor="middle" fill="currentColor" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">SCREEN-LEFT &rarr;</text>
+              <text x="220" y="164" text-anchor="middle" fill="currentColor" opacity="0.72" font-family="system-ui, sans-serif" font-size="9.5">Belakang kasir, hadap kanan</text>
+              <!-- Irfan -->
+              <circle cx="110" cy="108" r="19" fill="#15803d"/>
+              <text x="110" y="112" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Irfan</text>
+              <text x="110" y="146" text-anchor="middle" fill="currentColor" opacity="0.8" font-family="system-ui, sans-serif" font-size="9.5">Masuk dari kiri/gudang</text>
+              <!-- Rian (Screen Right) -->
+              <circle cx="430" cy="108" r="24" fill="#4f46e5"/>
+              <text x="430" y="112" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Rian</text>
+              <text x="430" y="150" text-anchor="middle" fill="currentColor" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">&larr; SCREEN-RIGHT</text>
+              <text x="430" y="164" text-anchor="middle" fill="currentColor" opacity="0.72" font-family="system-ui, sans-serif" font-size="9.5">Depan kasir, hadap kiri</text>
+              <!-- Pak Budi -->
+              <circle cx="620" cy="108" r="21" fill="#b91c1c"/>
+              <text x="620" y="112" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Budi</text>
+              <text x="620" y="150" text-anchor="middle" fill="currentColor" font-family="system-ui, sans-serif" font-size="10" font-weight="700">&larr; BELAKANG RIAN</text>
+              <text x="620" y="164" text-anchor="middle" fill="currentColor" opacity="0.72" font-family="system-ui, sans-serif" font-size="9.5">Lorong antrean, sisi kanan</text>
+              <!-- Camera Zone -->
+              <rect x="275" y="176" width="270" height="22" rx="6" fill="#10b981"/>
+              <text x="410" y="191" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="10" font-weight="700">ZONA KAMERA AMAN (TETAP DI SISI INI)</text>
+            </svg>
+          </div>
+          <ul style="margin:0; padding-left:18px; font-size:0.89rem;">
+            <li><strong>Tari (Kasir):</strong> selalu di <code>screen-left</code> belakang meja kasir, menghadap kanan.</li>
+            <li><strong>Rian (Pembeli):</strong> selalu di <code>screen-right</code> depan meja kasir, menghadap kiri.</li>
+            <li><strong>Pak Budi (Antrean):</strong> selalu di belakang kanan Rian, tidak tiba-tiba muncul di belakang meja kasir.</li>
+            <li><strong>Latar &amp; Pencahayaan Tetap:</strong> lampu neon putih terang, rak rokok/baterai/permen di kiri, rak promo gantung &amp; pintu kaca gerimis di kanan.</li>
+          </ul>
+        </div>
+
+        <h3>Struktur 3 Episode &times; 30 Detik (~90 Detik Total)</h3>
+        <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));">
+          <div class="ep-card">
+            <span class="badge badge-accent">Episode 1 &bull; 00:00 – 00:30</span>
+            <h4>Titik Pemicu</h4>
+            <div class="ep-beat"><strong>00:00–00:03 [HOOK]</strong><br>Permen mint dijatuhkan di atas uang Rp2.000 di meja kasir. <em>&ldquo;Kembaliannya permen ya, Mas.&rdquo;</em></div>
+            <div class="ep-beat"><strong>00:03–00:10</strong><br>Tari menyebut total belanja Rp97.500, uang Rp100.000, kembalian Rp2.000 + 2 permen.</div>
+            <div class="ep-beat"><strong>00:10–00:20</strong><br>Rian mempertanyakan hak koin Rp500. Tari beralasan laci kosong sejak siang.</div>
+            <div class="ep-beat"><strong>00:20–00:26</strong><br>Close-up Rian marah: <em>&ldquo;Nggak sama! Permen bukan alat pembayaran yang sah!&rdquo;</em></div>
+            <div class="ep-beat"><strong>00:26–00:30 [CLIFFHANGER]</strong><br>Pak Budi membentak dari belakang: <em>&ldquo;Woy, buruan dong! Masalah permen doang bikin macet!&rdquo;</em> Cut to black.</div>
+          </div>
+
+          <div class="ep-card">
+            <span class="badge badge-amber">Episode 2 &bull; 00:30 – 01:00</span>
+            <h4>Ledakan Ego</h4>
+            <div class="ep-beat"><strong>00:00–00:10</strong><br>Laci kasir dibanting keras (<em>klang!</em>). Tari: <em>&ldquo;Jangan bikin ribet cuma gara-gara lima ratus perak, Mas!&rdquo;</em></div>
+            <div class="ep-beat"><strong>00:10–00:20</strong><br>Adu mulut dengan Rian. Pak Budi menimpali: <em>&ldquo;Anak saya nunggu obat di rumah nih!&rdquo;</em></div>
+            <div class="ep-beat"><strong>00:20–00:30 [CLIFFHANGER]</strong><br>Rian menantang balik: <em>&ldquo;Kalau saya kurang lima ratus perak, kalian mau nahan belanjaan saya, kan?! Mau?!&rdquo;</em> Pintu gudang belakang terbuka kencang.</div>
+          </div>
+
+          <div class="ep-card">
+            <span class="badge badge-green">Episode 3 &bull; 01:00 – 01:30</span>
+            <h4>Ironi Lima Ratus Perak</h4>
+            <div class="ep-beat"><strong>00:00–00:10 [INTERVENSI]</strong><br>Irfan (SPV) keluar membelah antrean: <em>&ldquo;Ada apa ini, Mas, Mbak? Tenang semuanya.&rdquo;</em></div>
+            <div class="ep-beat"><strong>00:10–00:18 [RESOLUSI DINGIN]</strong><br>Irfan merogoh saku sendiri, menaruh 1 koin Rp500 mengilap di telapak tangan Rian.</div>
+            <div class="ep-beat"><strong>00:18–00:25</strong><br>Close-up Rian terdiam malu melihat semua pengunjung menatap sinis.</div>
+            <div class="ep-beat"><strong>00:25–00:30 [ENDING PUNCH]</strong><br>Rian berjalan keluar ke trotoar gerimis. Jingle pintu otomatis ceria: <em>&ldquo;Terima kasih, silakan datang kembali!&rdquo;</em> Fade to black.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANK PROMPT -->
+      <section id="bank-prompt" tabindex="-1">
+        <h2><span class="sec-num">04</span> Bank Prompt Siap Pakai</h2>
+        <p class="sec-lead">
+          Setiap kartu diberi label akurasi: <span class="badge badge-green">Verbatim Video</span> (disalin langsung dari layar Gemini / VS Code / Google Flow)
+          atau <span class="badge badge-accent">Template Adaptasi</span> (disusun mengikuti struktur output &amp; ucapan pembicara di video).
+        </p>
+
+        <div class="filter-bar" role="group" aria-label="Filter kategori prompt">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Semua</button>
+          <button type="button" class="filter-btn" data-filter="ideasi" aria-pressed="false">Ideasi &amp; Naskah</button>
+          <button type="button" class="filter-btn" data-filter="ref" aria-pressed="false">Master Reference</button>
+          <button type="button" class="filter-btn" data-filter="shot" aria-pressed="false">Video Per Shot</button>
+          <button type="button" class="filter-btn" data-filter="revisi" aria-pressed="false">Revisi Flow</button>
+        </div>
+
+        <h3 id="prompt-ideasi">A. Prompt Ideasi &amp; Naskah (Gemini AI / ChatGPT)</h3>
+
+        <article class="prompt-card" data-cat="ideasi">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>1. Ide Cerita Awal</span>
+              <span class="badge badge-green">Verbatim + Lanjutan</span>
+            </div>
+            <span class="badge badge-accent">Gemini AI • Flash</span>
+          </div>
+          <div class="prompt-meta">Terlihat diketik pada awal <code>Hands on Part 2.mkv</code> (00:50). Tambahkan target episode &amp; durasi agar lebih terarah.</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-ideasi">ide cerita hari yang menyebalkan, contoh 1 konflik, perdebatan soal uang kembalian permen di kasir minimarket.
+Buatkan untuk seri drama vertikal (9:16) total 3 episode, durasi 30 detik per episode.</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-ideasi" aria-label="Salin prompt ide cerita awal">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-cat="ideasi">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>2. Sinopsis &amp; Premis</span>
+              <span class="badge badge-green">Verbatim</span>
+            </div>
+          </div>
+          <div class="prompt-meta">Langkah 2 dari bagian <em>Material Video</em> di catatan &amp; rekaman Gemini AI (01:35–02:05).</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-sinopsis">Buatkan Sinopsis dan Premis</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-sinopsis" aria-label="Salin prompt sinopsis dan premis">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-cat="ideasi">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>3. Penentuan Jumlah Karakter &amp; Lokasi</span>
+              <span class="badge badge-green">Verbatim Layar</span>
+            </div>
+          </div>
+          <div class="prompt-meta">Disalin persis dari input box Gemini AI (03:15).</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-karakter-lokasi">Tentukan Jumlah Character, Penentuan Latar Tempat / Lokasi</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-karakter-lokasi" aria-label="Salin prompt karakter dan lokasi">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-cat="ideasi">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>4. Bagi ke N Episode + Hook &amp; Cliffhanger</span>
+              <span class="badge badge-green">Verbatim Layar</span>
+            </div>
+          </div>
+          <div class="prompt-meta">Urutan prompt Gemini AI (04:40 &amp; 06:55): pecah menjadi 3 episode &times; 30 detik, lalu minta Hook &amp; Cliffhanger.</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-hook">Buatkan cerita di atas menjadi 3 episode dengan durasi masing-masing 30 detik lengkap dengan timecode.
+
+# Lanjutkan dengan prompt:
+Buatkan Hook dan Cliffhanger untuk setiap episode.</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-hook" aria-label="Salin prompt episode dan hook cliffhanger">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-cat="ideasi">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>5. Naskah Full Total Episode &amp; Breakdown per Episode</span>
+              <span class="badge badge-green">Verbatim Layar</span>
+            </div>
+          </div>
+          <div class="prompt-meta">Terlihat persis di gelembung chat Gemini (09:30 &amp; 10:30). Pastikan hook &amp; cliffhanger ikut masuk ke naskah full.</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-full-naskah">Buatkan Naskah Full Total Episode (masukkan hook dan cliffhanger ke dalam full naskah episodenya)
+
+# Setelah naskah full selesai, lanjutkan:
+Breakdown naskah per episode</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-full-naskah" aria-label="Salin prompt naskah full dan breakdown">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-cat="ideasi">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>6. Generate &amp; Export Prompting Script ke <code>.md</code></span>
+              <span class="badge badge-green">Verbatim Layar</span>
+            </div>
+          </div>
+          <div class="prompt-meta">Dari Gemini AI (22:40 &amp; 25:50): pisahkan prompt agar setiap episode otomatis terpecah ke Shot &amp; siap di-copy di VS Code.</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-export-md">Buatkan Prompt Script Episode 1
+(Pecah ke format: Episode -> Scene -> Shot, lengkap dengan timecode, Format/Aspek Rasio 9:16 Vertikal, Visual Prompt bahasa Inggris, Camera Movement, Audio/SFX, dan Dialog bahasa Indonesia)
+
+ATURAN KONSISTENSI WAJIB (karena 1 episode berada di 1 lokasi yang sama):
+- Kunci 1 lokasi yang sama di SEMUA shot (jangan ganti background, warna dinding, pencahayaan, atau properti utama).
+- Terapkan aturan 180 derajat / anti-mirroring: cantumkan posisi tetap tiap karakter (screen-left / screen-right), arah hadap (facing left / facing right), dan anchor background di setiap Visual Prompt.
+- Tambahkan blok "Continuity Lock" di bagian akhir setiap shot prompt.
+
+# Untuk memudahkan copy-paste per shot:
+buatkan dalam bentuk .md Prompt Eps 1 sampai 3</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-export-md" aria-label="Salin prompt script markdown">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <h3 id="prompt-ref">B. Prompt Master Reference (Gambar 9:16)</h3>
+
+        <article class="prompt-card" data-cat="ref">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>7. Trigger Generate Master Reference Character (Sheet 3-Panel)</span>
+              <span class="badge badge-green">Verbatim Layar</span>
+            </div>
+            <span class="badge badge-accent">Gemini Images • 9:16</span>
+          </div>
+          <div class="prompt-meta">Aktifkan tool <strong>Images</strong> dan rasio <strong><code>9:16</code></strong> di Gemini sebelum mengirim prompt (terlihat pada 14:00 &amp; 16:45).</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-ref-trigger">Buatkan Master Reference Character dari Rian berdasarkan data di atas
+
+# Untuk karakter lain di thread yang sama:
+Generate Master Reference Character Tari
+Generate Master Reference Character Pak Budi
+Generate Master Reference Character Irfan</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-ref-trigger" aria-label="Salin prompt trigger character reference">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-cat="ref">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>8. Prompt Konsistensi AI Karakter Rian (English)</span>
+              <span class="badge badge-green">Verbatim Layar</span>
+            </div>
+          </div>
+          <div class="prompt-meta">Disalin kata-demi-kata dari output Gemini AI di <code>Hands on Part 2.mkv</code> (12:45).</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-rian-en">Realistic candid medium shot of a 27-year-old Indonesian office worker named Rian, exhausted and stressed expression, dark under-eye circles, wet hair from light rain, wearing a rumpled light-blue business shirt with rolled-up sleeves and carrying a black laptop backpack, standing at a fluorescent-lit convenience store checkout counter, cinematic lighting, ultra-detailed photorealistic, shallow depth of field, 8k resolution.</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-rian-en" aria-label="Salin prompt konsistensi karakter Rian">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-cat="ref">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>9. Prompt Master Reference Lokasi (Minimarket 24 Jam)</span>
+              <span class="badge badge-accent">Template Adaptasi</span>
+            </div>
+          </div>
+          <div class="prompt-meta">Adaptasi akurat dari deskripsi lokasi Gemini &amp; visual collage <em>MASTER REFERENCE: LOKASI MINIMARKET</em> di Google Flow.</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-lokasi">Create a 9:16 vertical Master Reference Location sheet titled "MASTER REFERENCE: LOKASI MINIMARKET".
+Include:
+1. Main large full-location view: cramped Indonesian 24-hour minimarket checkout counter #1, narrow aisle packed with hanging promo snack clip strips, candy/battery/cigarette racks behind cashier, POS register, fluorescent white overhead lighting, ceramic floor with damp shoe prints from light rain outside.
+2. Multi-angle camera views: close-up of POS register and payment terminal, middle shot showing tight queue space (&lt;1m gap between counter and waiting customers), view toward sliding glass exit door with evening rain reflections.
+3. Environment detail close-ups: metal cash drawer, barcode scanner, candy display jars, refrigerated drink cooler background.
+Photorealistic, cinematic drama grading, natural Indonesian convenience store aesthetic, 8k detail.</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-lokasi" aria-label="Salin prompt master reference lokasi">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <h3 id="prompt-shot">C. Prompt Video Per Shot (Google Flow &bull; Omni 1.1 Flash)</h3>
+
+        <div class="vs-grid">
+          <div class="vs-card vs-bad">
+            <strong>SALAH &mdash; Penyebab Video Kacau</strong>
+            <ul>
+              <li>Paste seluruh Shot 1–5 sekaligus dalam 1 generate.</li>
+              <li>Mengosongkan kolom <code>Character info</code> saat setup.</li>
+              <li>Melampirkan semua karakter walau cuma 1 orang di layar.</li>
+              <li>Tidak mengunci posisi <code>screen-left</code>/<code>screen-right</code>.</li>
+            </ul>
+          </div>
+          <div class="vs-card vs-good">
+            <strong>BENAR &mdash; Hasil Konsisten &amp; Rapi</strong>
+            <ul>
+              <li>Generate <strong>1 Shot = 1 Kali Submit</strong> di <code>Omni 1.1 Flash</code>.</li>
+              <li>Wajib isi <code>Character info</code> + <code>Select a voice</code>.</li>
+              <li>Attach <strong>hanya Character chip yang tampil</strong> + 1 Lokasi tetap.</li>
+              <li>Tempel <code>CONTINUITY LOCK</code> + <code>IDENTITY &amp; WARDROBE LOCK</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <strong>Peringatan Kritis #1 — Generate Wajib Per Shot</strong>
+          Selalu copy-paste <strong>1 shot untuk 1 kali generate</strong>. Jangan menempelkan seluruh shot Episode 1 sekaligus — di video praktik, Google Flow langsung memampatkan semua dialog menjadi 1 klip berdurasi 10 detik saja.
+        </div>
+
+        <div class="callout danger">
+          <strong>Peringatan Kritis #2 — Kunci Lokasi &amp; Anti-Mirroring (180&deg; Rule)</strong>
+          Jika seluruh shot dalam 1 episode berada di tempat yang sama, <strong>selalu lampirkan file Master Reference Lokasi yang sama</strong> dan tempel blok <strong>Continuity Lock</strong> di bawah pada <em>setiap</em> shot prompt. Tanpa instruksi posisi <code>screen-left</code> / <code>screen-right</code> dan arah hadap eksplisit, AI video sangat sering <strong>mengganti background mendadak</strong> atau <strong>membalik (mirror) posisi karakter</strong> saat berpindah shot / OTS.
+        </div>
+
+        <article class="prompt-card" data-cat="shot">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>Blok Wajib: Location &amp; Blocking Continuity Lock</span>
+              <span class="badge badge-red">Tempel di Tiap Shot</span>
+            </div>
+            <span class="badge badge-accent">Anti-Ganti BG &amp; Anti-Mirror</span>
+          </div>
+          <div class="prompt-meta">Ganti isi dalam kurung siku <code>[...]</code> sesuai studi kasus Anda. Untuk contoh <em>Ironi Lima Ratus Perak</em> sudah terisi siap pakai.</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-lock">CONTINUITY LOCK (SAME LOCATION &amp; 180-DEGREE AXIS — NO MIRRORING):
+- Exact same location in every shot: cramped Indonesian 24-hour minimarket checkout counter #1 (identical layout, lighting, shelves, POS register, stainless-steel counter, hanging promo snack strips, harsh white fluorescent overhead light).
+- Do NOT change background, wall colors, props, or camera side across shots. Do NOT flip or mirror horizontal positions.
+- Fixed blocking &amp; eyeline:
+  * Tari (cashier) stays ALWAYS on SCREEN-LEFT behind the counter, facing RIGHT. Anchor behind her: cigarette/battery/candy racks &amp; POS register.
+  * Rian (customer) stays ALWAYS on SCREEN-RIGHT in front of the counter, facing LEFT. Anchor behind him: narrow snack aisle, waiting queue &amp; sliding glass exit door.
+  * Pak Budi (impatient customer) stays behind Rian on the FAR RIGHT queue lane.
+- Keep identical wardrobe, hair, ID card/lanyard, and nametag matching the attached Character References.</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-lock" aria-label="Salin blok Continuity Lock">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-cat="shot">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>Ep 1 &bull; Shot 1 (00:00 – 00:03) [HOOK]</span>
+              <span class="badge badge-accent">Template Adaptasi</span>
+            </div>
+            <span class="badge badge-amber">Ref: Lokasi + Tari</span>
+          </div>
+          <div class="prompt-meta">Disusun dari dialog verbatim hasil render video (<code>45:12</code>) &amp; visual klip thumbnail Shot 1 di Google Flow (uang Rp2.000 + 2 permen mint hijau di meja stainless steel).</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-s1">### Shot 1 (00:00 – 00:03) — [HOOK]
+* **Format / Aspek Rasio:** 9:16 (Vertikal)
+* **Visual Prompt:**
+Extreme close-up on a brushed stainless-steel convenience store checkout counter under harsh white fluorescent light. A female cashier's hand (red-and-blue minimarket uniform) drops two glossy green mint candies onto a folded Indonesian Rp2,000 banknote. Shallow depth of field, POS register blurred in background.
+* **Camera Movement:** Fast slight tilt-down tracking the candies bouncing on the counter.
+* **Audio &amp; SFX:** Crisp metallic thud and candy clack on steel counter, faint store hum.
+* **Dialog (Tari):** "Kembaliannya permen ya, Mas."</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-s1" aria-label="Salin prompt Episode 1 Shot 1">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-cat="shot">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>Ep 1 &bull; Shot 2 (00:03 – 00:10)</span>
+              <span class="badge badge-green">Verbatim Layar Flow</span>
+            </div>
+            <span class="badge badge-amber">Ref: Rian + Tari + Lokasi</span>
+          </div>
+          <div class="prompt-meta">Disalin langsung dari panel prompt Google Flow pada <code>Hands on Part 2.mkv</code> (50:40–51:10).</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-s2">### Shot 2 (00:03 – 00:10)
+* **Visual Prompt:**
+Medium shot, slow tilt-up. Exhausted 27yo Indonesian office worker (Rian) in rumpled light-blue shirt facing tired 22yo female cashier (Tari) typing on POS register without eye contact. Cramped aisle background, minimarket interior.
+* **Camera Movement:** Slow tilt-up ke wajah Rian, lalu pan ke Tari.
+* **Audio:** Dengung kulkas, ketikan keyboard POS.
+* **Dialog (Tari):** "Total sembilan puluh tujuh lima ratus. Uangnya seratus ribu, kembalian dua ribu sama permen dua butir."
+
+Referensi karakter harus sesuai dengan yang disertakan.</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-s2" aria-label="Salin prompt Episode 1 Shot 2">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-cat="shot">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>Ep 1 &bull; Shot 3 (00:10 – 00:20)</span>
+              <span class="badge badge-green">Dialog &amp; Camera Verbatim</span>
+            </div>
+            <span class="badge badge-amber">Ref: Rian + Tari + Lokasi</span>
+          </div>
+          <div class="prompt-meta">Camera movement &amp; dialog verbatim dari Gemini (23:10) dan VS Code (<code>prompt_script_episode_1.md</code> baris 29–36).</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-s3">### Shot 3 (00:10 – 00:20)
+* **Visual Prompt:**
+Over-the-shoulder (OTS) shot cutting between Rian and Tari in a cramped Indonesian minimarket checkout lane. Rian pins the banknote down on the counter, refusing to leave. Harsh overhead fluorescent lighting, subtle tension.
+* **Camera Movement:** Subtle handheld movement, cutting between OTS Rian and OTS Tari.
+* **Dialog (Rian):** "Tunggu dulu, Mbak. Saya bayar uang pas, hak saya koin lima ratus perak. Kenapa diganti permen?"
+* **Dialog (Tari):** "Koin lima ratusan kosong dari siang, Mas. Di mana-mana sama aja kok nilainya."</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-s3" aria-label="Salin prompt Episode 1 Shot 3">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-cat="shot">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>Ep 1 &bull; Shot 4 (00:20 – 00:26)</span>
+              <span class="badge badge-green">Verbatim Gemini &amp; VS Code</span>
+            </div>
+            <span class="badge badge-amber">Ref: Rian + Lokasi</span>
+          </div>
+          <div class="prompt-meta">Disalin persis dari <code>prompt_script_episode_1.md</code> baris 40–48 (VS Code, 54:30) beserta versi detail dari Gemini (23:10).</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-s4">### Shot 4 (00:20 – 00:26)
+* **Visual Prompt:**
+Close-up, low angle. Rian leans forward, neck veins visible, eyes bloodshot with rising indignation. Snack racks blur in background.
+* **Camera Movement:** Slow push-in ke wajah Rian.
+* **Dialog (Rian):** "Nggak sama! Permen bukan alat pembayaran yang sah!"</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-s4" aria-label="Salin prompt Episode 1 Shot 4">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-cat="shot">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>Ep 1 &bull; Shot 5 (00:26 – 00:30) [CLIFFHANGER]</span>
+              <span class="badge badge-green">Verbatim Gemini</span>
+            </div>
+            <span class="badge badge-amber">Ref: Rian + Pak Budi + Lokasi</span>
+          </div>
+          <div class="prompt-meta">Disalin kata-demi-kata dari layar Gemini AI (23:55). Perhatikan deskripsi jaket hijau tua &amp; kantong obat untuk mengunci konsistensi Pak Budi.</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-s5">### Shot 5 (00:26 – 00:30) — [CLIFFHANGER]
+* **Format / Aspek Rasio:** 9:16 (Vertikal)
+* **Visual Prompt:**
+Rapid snap-zoom into Rian's wide, intense eyes, immediately cutting to a dutch-angle medium shot of the customer behind him (Pak Budi, 45-year-old Indonesian man in a worn dark green jacket holding a pharmacy bag) stepping aggressively into the frame with an impatient, scowling face. Background shows rest of the waiting queue looking irritated. High tension, abrupt cutoff.
+* **Camera Movement:** Quick whip-pan / snap-zoom to Rian's eyes, smash cut to Pak Budi leaning forward.
+* **Audio &amp; Dialogue:**
+  * Pak Budi (Membentak ketus): "Woy, buruan dong! Masalah permen doang bikin macet!"
+  * SFX: Bunyi dengung feedback register toko naik melengking, mendadak CUT TO BLACK tepat di detik ke-30.</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-s5" aria-label="Salin prompt Episode 1 Shot 5 Cliffhanger">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-cat="shot">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>Bonus: Ep 3 &bull; Shot 5 (00:25 – 00:30) [ENDING PUNCH / RESOLUSI]</span>
+              <span class="badge badge-green">Verbatim Gemini</span>
+            </div>
+            <span class="badge badge-amber">Ref: Rian + Lokasi</span>
+          </div>
+          <div class="prompt-meta">Disalin kata-demi-kata dari layar Gemini AI (29:10). Contoh penutup sinematik kontras antara emosi melankolis &amp; jingle toko yang ceria.</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-ep3-end">### Shot 5 (00:25 – 00:30) — [ENDING PUNCH / RESOLUSI]
+* **Format / Aspek Rasio:** 9:16 (Vertikal)
+* **Visual Prompt:**
+Wide tracking shot from deep inside the store. Rian turns his back and walks slumped toward the sliding glass exit doors. He pushes through into the dark, rainy evening pavement outside, his silhouette getting smaller under streetlights. Wet glass reflection of the bright, cold interior. Cinematic melancholic ending, 8k realism.
+* **Camera Movement:** Camera remains static inside near the register, watching Rian's receding back through the rain-streaked glass doors.
+* **Audio &amp; Dialogue:**
+  * SFX: Suara bel sensor pintu kaca bergeser (ding-dong! chime) beradu dengan deru hujan trotoar.
+  * Automated Store Voice (Ceria, mekanis, kontras dengan tragedi Rian): "Terima kasih, silakan datang kembali!"
+  * FADE TO BLACK.</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-ep3-end" aria-label="Salin prompt Episode 3 Ending Punch">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <h3 id="prompt-revisi">D. Prompt Revisi / Koreksi di Google Flow</h3>
+
+        <article class="prompt-card" data-cat="revisi">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>Perbaiki Wajah / Kostum / Atribut Tidak Sesuai Referensi</span>
+              <span class="badge badge-green">Dari Sesi Live (51:35) + Diperketat</span>
+            </div>
+          </div>
+          <div class="prompt-meta">Gunakan tombol edit / revisi di klip hasil generate Google Flow (pastikan Character chip sudah ter-attach ulang sebelum submit).</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-revisi">Fix this video strictly to match the attached Character references.
+Restore [Nama]'s exact face, hairstyle, and exact wardrobe ([sebut ulang baju + warna + ID lanyard/nametag]).
+Do NOT alter the camera angle, lighting, background location, lip-sync, or dialogue.</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-revisi" aria-label="Salin prompt revisi Google Flow">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+      </section>
+
+      <!-- INTERACTIVE GENERATOR -->
+      <section id="generator" class="no-print" tabindex="-1">
+        <h2><span class="sec-num">05</span> Generator Prompt Cepat (Untuk Cerita Anda)</h2>
+        <p class="sec-lead">
+          Isi detail cerita Anda sendiri untuk membuat <strong>paket prompt Ideasi &rarr; Naskah Full &rarr; Script <code>.md</code></strong> mengikuti struktur persis seperti di tutorial.
+        </p>
+
+        <div class="card">
+          <div class="builder-grid">
+            <div class="field">
+              <label for="b-ide">Ide Konflik Utama</label>
+              <input id="b-ide" type="text" value="Debat uang kembalian permen di kasir minimarket saat antrean panjang">
+            </div>
+            <div class="field">
+              <label for="b-ep">Jumlah Episode</label>
+              <input id="b-ep" type="number" min="1" max="50" value="3">
+            </div>
+            <div class="field">
+              <label for="b-dur">Durasi per Episode (detik)</label>
+              <input id="b-dur" type="number" min="15" max="180" value="30">
+            </div>
+            <div class="field">
+              <label for="b-rasio">Aspek Rasio</label>
+              <select id="b-rasio">
+                <option value="9:16 (Vertikal)">9:16 (Vertikal - Shorts / Reels / TikTok)</option>
+                <option value="16:9 (Landscape)">16:9 (Landscape - YouTube)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="b-kar">Daftar Karakter Utama</label>
+              <input id="b-kar" type="text" value="Rian (27), Tari (22), Pak Budi (45), Irfan (29)">
+            </div>
+            <div class="field">
+              <label for="b-lok">Latar Lokasi Utama</label>
+              <input id="b-lok" type="text" value="Area Kasir Minimarket 24 Jam (bottle episode)">
+            </div>
+          </div>
+
+          <div class="prompt-body copyable" style="padding:0;">
+            <pre><code id="b-out"></code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="b-out" aria-label="Salin prompt hasil generator">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- GOOGLE FLOW TECHNICAL GUIDE -->
+      <section id="google-flow" tabindex="-1">
+        <h2><span class="sec-num">06</span> Panduan Teknis Google Flow</h2>
+        <p class="sec-lead">
+          Seluruh langkah dan pengaturan di bawah diverifikasi langsung dari layar <code>flow.google.com</code> pada rekaman <code>Hands on Part 2.mkv</code> (31:30–64:50).
+        </p>
+
+        <h3>Pengaturan Default (<code>Agent settings</code>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pengaturan</th>
+                <th>Nilai di Rekaman Live</th>
+                <th>Rekomendasi &amp; Alasan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Confirm before generating</code></td>
+                <td><code>Never</code></td>
+                <td><code>Never</code> agar agent langsung jalan otomatis (memotong kredit). Pilih <code>Always</code> jika ingin meninjau prompt &amp; biaya terlebih dahulu.</td>
+              </tr>
+              <tr>
+                <td><code>Image generation default</code></td>
+                <td><code>9:16</code> &bull; <code>x2</code> &bull; <code>Nano Banana 2.1</code></td>
+                <td>Sesuaikan rasio dengan target drama vertikal agar tidak terpotong.</td>
+              </tr>
+              <tr>
+                <td><code>Video generation default</code></td>
+                <td><code>9:16</code> &bull; <code>x4</code> &bull; <code>Omni 1.1 Flash</code></td>
+                <td><strong>Sangat disarankan ubah <code>x4</code> &rarr; <code>x1</code> / <code>x2</code></strong> untuk menghemat kredit. Pakai <strong><code>Omni 1.1 Flash</code></strong>, bukan <code>Veo 3.1 Quality</code> (karena Veo 3.1 Quality dibatasi maks. <strong>3 gambar referensi</strong>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Urutan Eksekusi di Google Flow</h3>
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Upload &amp; Create Character</h3>
+            <ol style="padding-left:18px; margin:0; font-size:0.92rem;">
+              <li>Buat project baru di Google Flow (contoh: <em>Mini Drama Konflik Hands On</em>).</li>
+              <li>Upload seluruh file <strong>Master Reference</strong> (4 karakter + 1 lokasi + keyframe opsional) ke project.</li>
+              <li>Klik tombol <strong><code>+</code></strong> pojok kanan atas &rarr; <strong>Create Character</strong> (atau buka menu kiri <strong>Characters &rarr; New character</strong>).</li>
+              <li>Klik <strong><code>+</code></strong> lalu pilih <strong>Add media</strong> (bukan salah mengambil mode gambar di prompt utama), pilih sheet karakter &rarr; <strong>Add to prompt</strong>.</li>
+              <li>Isi nama pendek &amp; konsisten (mis. <code>Rian</code>). <strong>Wajib isi kolom <code>Character info</code></strong> (jangan dibiarkan kosong!) + pilih <code>Select a voice</code> agar wajah, baju, dan suara terkunci.</li>
+              <li>Bila sheet multi-panel membingungkan AI, pakai foto portrait close-up bersih lalu klik <strong><code>Create body</code></strong> untuk mengunci kostum tubuh secara terpisah.</li>
+              <li>Klik <strong>Done</strong>. Ulangi untuk setiap karakter (<code>Tari</code>, <code>Pak Budi</code>, <code>Irfan</code>).</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>2. Generate Shot &amp; Sambung Klip</h3>
+            <ol style="padding-left:18px; margin:0; font-size:0.92rem;">
+              <li>Di kolom prompt bawah, pastikan mode <strong>Agent</strong> / video aktif dengan rasio <strong><code>9:16</code></strong>.</li>
+              <li>Klik ikon <strong><code>+</code></strong> kiri bawah untuk menyertakan referensi <strong>hanya untuk shot tersebut</strong>: <strong>Character chip</strong> yang tampil + Lokasi + (Keyframe/Detail Item opsional).</li>
+              <li>Tempel prompt <strong>1 shot saja</strong> + blok <code>CONTINUITY LOCK</code> &amp; <code>IDENTITY &amp; WARDROBE LOCK</code>.</li>
+              <li>Review tiap video hasil render (cek wajah, kostum, nametag, suara dialog bahasa Indonesia).</li>
+              <li><strong>Cara menyambung klip:</strong>
+                <ul>
+                  <li><em>Di Google Flow:</em> klik <strong><code>+</code></strong> pojok kanan atas &rarr; <strong>Create Scene</strong> / menu <strong>Scenes</strong> &rarr; pastikan rasio <strong><code>9:16</code></strong> (default kadang <code>16:9</code>!) &rarr; <strong>Add media</strong> urut Shot 1–5.</li>
+                  <li><em>Alternatif (direkomendasikan untuk kualitas final):</em> <strong>Download</strong> semua klip lalu rakit &amp; poles di <strong>CapCut</strong>.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="shot-grid">
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="assets/10_flow_add_media_char.jpg" data-lightbox-title="Google Flow — Add Media ke New Character" data-lightbox-caption="Tangkapan dari Hands on Part 2.mkv (32:05). Buka menu Characters -> New character -> pilih sheet 3-panel Rian -> klik Add to prompt.">
+              <img src="assets/10_flow_add_media_char.jpg" alt="Screenshot memilih gambar Master Reference Rian di modal New character Google Flow" loading="lazy">
+              <span class="shot-chip">Part 2 &bull; 32:05</span>
+              <span class="shot-zoom-hint">Perbesar</span>
+            </button>
+            <figcaption><strong>1. Pilih Aset di <code>New character</code></strong>Pastikan klik <code>Add media</code> (bukan salah drag ke mode gambar biasa) lalu klik <code>Add to prompt</code>.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="assets/11_flow_char_info.jpg" data-lightbox-title="Google Flow — Layar Edit Karakter Rian (Character Info)" data-lightbox-caption="Tangkapan dari Hands on Part 2.mkv (33:45). Di demo live kotak Character info dibiarkan kosong — WAJIB diisi template IDENTITY &amp; WARDROBE di bawah agar wajah &amp; baju tidak berubah!">
+              <img src="assets/11_flow_char_info.jpg" alt="Screenshot layar edit karakter Rian menampilkan Select a voice dan kotak Character info" loading="lazy">
+              <span class="shot-chip">Part 2 &bull; 33:45</span>
+              <span class="shot-zoom-hint">Perbesar</span>
+            </button>
+            <figcaption><strong>2. Jangan Kosongkan <code>Character info</code>!</strong>Di live demo kotak kiri bawah ini kosong. Isi identitas wajah, baju eksak &amp; pilih <code>Select a voice</code>.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="assets/12_flow_agent_settings.jpg" data-lightbox-title="Google Flow — Agent Settings &amp; Model Video" data-lightbox-caption="Tangkapan dari Hands on Part 2.mkv (39:15). Setting nyata: Confirm Never, Image 9:16 Nano Banana 2.1, Video 9:16 Omni 1.1 Flash x4 (disarankan turun ke x1–x2 biar hemat kredit).">
+              <img src="assets/12_flow_agent_settings.jpg" alt="Screenshot panel Agent settings Google Flow menampilkan Nano Banana 2.1 dan Omni 1.1 Flash" loading="lazy">
+              <span class="shot-chip">Part 2 &bull; 39:15</span>
+              <span class="shot-zoom-hint">Perbesar</span>
+            </button>
+            <figcaption><strong>3. Cek <code>Agent settings</code></strong>Wajib <code>9:16</code> + <code>Omni 1.1 Flash</code>. Turunkan variasi <code>x4</code> ke <code>x1/x2</code> jika ingin hemat kredit.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="assets/13_flow_agent_shot_chip.jpg" data-lightbox-title="Google Flow — Mengirim Shot 2 dengan Character Chip" data-lightbox-caption="Tangkapan dari Hands on Part 2.mkv (51:40). Di kolom prompt kanan terlihat chip karakter &amp; lokasi yang dilampirkan bersama prompt 1 shot saja.">
+              <img src="assets/13_flow_agent_shot_chip.jpg" alt="Screenshot panel Agent Google Flow dengan Character chip dan prompt Shot 2" loading="lazy">
+              <span class="shot-chip">Part 2 &bull; 51:40</span>
+              <span class="shot-zoom-hint">Perbesar</span>
+            </button>
+            <figcaption><strong>4. Generate Per Shot + Lampirkan Chip</strong>Masukkan hanya Character chip yang muncul di shot itu + 1 Master Ref Lokasi yang sama.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="assets/14_flow_hasil_render.jpg" data-lightbox-title="Hasil Render Nyata — Konflik Rian &amp; Tari di Kasir" data-lightbox-caption="Tangkapan dari Hands on Part 2.mkv (49:40). Contoh hasil render vertikal 9:16 saat wajah, kemeja biru ID card Rian, dan seragam kasir Tari cocok dengan referensi.">
+              <img src="assets/14_flow_hasil_render.jpg" alt="Screenshot hasil render video AI drama Rian dan Tari berdebat di meja kasir minimarket" loading="lazy">
+              <span class="shot-chip">Part 2 &bull; 49:40</span>
+              <span class="shot-zoom-hint">Perbesar</span>
+            </button>
+            <figcaption><strong>5. Contoh Hasil Render Vertikal 9:16</strong>Wajah, ID lanyard Rian, serta seragam merah-biru Tari ter-render tajam &amp; konsisten.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="assets/15_flow_scene_builder.jpg" data-lightbox-title="Google Flow — Scenes Timeline 9:16 &amp; Add Media" data-lightbox-caption="Tangkapan dari Hands on Part 2.mkv (60:45). Perhatikan tombol rasio 9:16 di kiri timeline Scene dan modal Add media untuk menyambungkan Shot 1 sampai Shot 5.">
+              <img src="assets/15_flow_scene_builder.jpg" alt="Screenshot Scene Builder timeline 9:16 dan dialog Add media di Google Flow" loading="lazy">
+              <span class="shot-chip">Part 2 &bull; 60:45</span>
+              <span class="shot-zoom-hint">Perbesar</span>
+            </button>
+            <figcaption><strong>6. Sambung Klip di <code>Scenes</code> (9:16)</strong>Cek rasio kiri agar tidak tetap <code>16:9</code>, lalu masukkan klip berurutan via <code>Add media</code>.</figcaption>
+          </figure>
+        </div>
+
+        <h3 id="character-lock" style="margin-top:28px;">Setup Karakter Anti-Berubah (Wajah, Baju &amp; Atribut)</h3>
+        <div class="callout warn">
+          <strong>4 Penyebab Utama Wajah / Baju Tetap Berubah Padahal Sudah Ada Master Reference JPG</strong>
+          1) Kolom <code>Character info</code> dibiarkan kosong (terjadi di rekaman <code>Hands on Part 2.mkv</code>). &bull;
+          2) Prompt shot memakai kata samar (mis. <em>&ldquo;office shirt&rdquo;</em>) alih-alih warna &amp; detail eksak. &bull;
+          3) Terlalu banyak karakter di-attach sekaligus dalam 1 shot (<em>identity bleed</em>). &bull;
+          4) Keyframe sendiri sudah beda baju/wajah atau teks label di sheet multi-panel ikut mengganggu model.
+        </div>
+
+        <article class="prompt-card">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>Template Kolom <code>Character info</code> (Di Dalam <code>Create Character</code>)</span>
+              <span class="badge badge-red">Wajib Diisi</span>
+            </div>
+            <span class="badge badge-accent">Jangan Dikosongkan</span>
+          </div>
+          <div class="prompt-meta">Isi di kotak <em>&ldquo;Describe how your character acts...&rdquo;</em> pada masing-masing karakter di Google Flow.</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-char-info">CHARACTER IDENTITY &amp; WARDROBE (LOCKED — NEVER CHANGE):
+- Name: [Nama]
+- Face &amp; hair: [Usia]-year-old Indonesian [man/woman], [bentuk wajah / warna kulit / ciri mata / gaya rambut persis di JPG]. Keep exact same facial structure, nose, eyes, jawline, and hairstyle in every scene.
+- Fixed outfit: [warna + jenis atasan + kondisi lengan], [warna + jenis celana/rok], [celemek/jaket jika ada], [sepatu].
+- Fixed accessories: [lanyard / ID card / nametag / tas / helm — sebut warna &amp; letaknya].
+- Rules: NEVER change outfit color, NEVER remove accessories/nametag, NEVER alter age or hairstyle.</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-char-info" aria-label="Salin template Character info Google Flow">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <article class="prompt-card" style="margin-bottom:0;">
+            <div class="prompt-header">
+              <div class="prompt-title-group">
+                <span>Contoh Terisi: <code>Rian</code></span>
+                <span class="badge badge-green">Siap Copy</span>
+              </div>
+            </div>
+            <div class="prompt-body copyable">
+              <pre><code id="p-char-rian">CHARACTER IDENTITY &amp; WARDROBE (LOCKED — NEVER CHANGE):
+- Name: Rian
+- Face &amp; hair: 27-year-old Indonesian man, slightly exhausted expression, dark under-eye circles, short straight black hair slightly damp from light rain, clean-shaven. Keep exact same face and hair in every shot.
+- Fixed outfit: rumpled light-blue long-sleeve office shirt with sleeves rolled up to forearms, dark grey trousers, dark worn sneakers.
+- Fixed accessories: silver-grey office lanyard with vertical ID badge hanging on chest, black laptop backpack on shoulders.
+- Rules: NEVER swap shirt color, NEVER remove ID lanyard or backpack, NEVER make hair dry/styled differently unless instructed.</code></pre>
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="p-char-rian" aria-label="Salin Character info Rian">
+                  <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="prompt-card" style="margin-bottom:0;">
+            <div class="prompt-header">
+              <div class="prompt-title-group">
+                <span>Contoh Terisi: <code>Tari</code></span>
+                <span class="badge badge-green">Siap Copy</span>
+              </div>
+            </div>
+            <div class="prompt-body copyable">
+              <pre><code id="p-char-tari">CHARACTER IDENTITY &amp; WARDROBE (LOCKED — NEVER CHANGE):
+- Name: Tari
+- Face &amp; hair: 22-year-old Indonesian woman, tired eyes with subtle dark circles, black hair tied back neatly in a low ponytail. Keep exact same face and hair in every shot.
+- Fixed outfit: red-and-blue minimarket polo shirt uniform, dark navy-blue apron tied over it, black trousers, black shoes.
+- Fixed accessories: red/white cashier nametag pinned on left chest reading "TARI", minimarket ID card on lanyard.
+- Rules: NEVER remove apron, lanyard, or nametag; NEVER change uniform colors or hairstyle.</code></pre>
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="p-char-tari" aria-label="Salin Character info Tari">
+                  <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <article class="prompt-card">
+          <div class="prompt-header">
+            <div class="prompt-title-group">
+              <span>Blok Wajib: <code>IDENTITY &amp; WARDROBE LOCK</code> (Tempel di Tiap Shot)</span>
+              <span class="badge badge-red">Anti-Berubah Wajah &amp; Baju</span>
+            </div>
+          </div>
+          <div class="prompt-meta">Gabungkan bersama blok <code>CONTINUITY LOCK</code> lokasi. Kalimat <em>&ldquo;Ignore any text labels/borders&rdquo;</em> mencegah teks di JPG sheet ikut bocor ke video.</div>
+          <div class="prompt-body copyable">
+            <pre><code id="p-wardrobe-lock">IDENTITY &amp; WARDROBE LOCK:
+- Match each attached Character reference 100% faithfully: exact face, hairstyle, skin tone, outfit colors, sleeves, trousers, and accessories (ID card, lanyard, nametag, apron, bag).
+- Rian: rumpled light-blue rolled-sleeve shirt, grey lanyard ID badge, black backpack.
+- Tari: red-and-blue minimarket polo, dark navy apron, ID lanyard, nametag "TARI".
+- Do NOT swap faces or outfits between characters. Do NOT invent, recolor, or remove any clothing item or accessory. Ignore any text labels/borders inside the reference sheet image; render only the real person.</code></pre>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="p-wardrobe-lock" aria-label="Salin blok IDENTITY & WARDROBE LOCK">
+                <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </article>
+
+        <div class="callout ok">
+          <strong>Tips Praktis Tambahan</strong>
+          Attach <strong>hanya</strong> karakter yang tampil di shot tersebut (mis. close-up Rian cukup attach <code>Rian</code> + <code>Lokasi</code>) &bull;
+          Gunakan <strong>Character chip</strong> hasil <code>Create Character</code>, bukan drag-upload JPG mentah ulang tiap shot &bull;
+          Cek konsistensi <strong>keyframe</strong> terlebih dulu (bila keyframe beda baju, buang!) &bull;
+          Bila sheet 3-panel tetap meleset, <em>crop</em> 1 foto portrait bersih + 1 foto full-body bersih &bull;
+          Pilih variasi <code>x2</code> agar hemat kredit sambil memilih klip paling mirip JPG.
+        </div>
+      </section>
+
+      <!-- TROUBLESHOOTING -->
+      <section id="troubleshooting" tabindex="-1">
+        <h2><span class="sec-num">07</span> Troubleshooting &amp; Pelajaran Nyata dari Live Demo</h2>
+        <p class="sec-lead">
+          Hampir semua jebakan umum sudah terjadi secara langsung saat rekaman <code>Hands on Part 2.mkv</code>. Gunakan tabel ini agar Anda tidak membuang kredit sia-sia.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Masalah yang Terjadi</th>
+                <th>Penyebab (Temuan Live)</th>
+                <th>Solusi Praktis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Semua dialog terpotong jadi ±10 detik saja</strong></td>
+                <td>Seluruh prompt Episode 1 (5 shot sekaligus) ditempel ke 1 generasi video.</td>
+                <td>Generate <strong>Shot by Shot</strong> (1 shot = 1 generasi), lalu sambungkan manual di <code>Scenes</code> atau CapCut.</td>
+              </tr>
+              <tr>
+                <td><strong>Background tiba-tiba berubah atau posisi karakter ter-mirror (kiri-kanan tertukar)</strong></td>
+                <td>Prompt tiap shot tidak mengunci posisi <code>screen-left</code>/<code>screen-right</code>, arah hadap, atau anchor background; atau kamera melompati garis 180&deg;.</td>
+                <td>Pakai <strong>1 file Master Reference Lokasi yang sama</strong> untuk seluruh episode, tempel blok <strong>Continuity Lock</strong> di setiap shot, dan nyatakan eksplisit <code>no mirroring / do not flip horizontal positions</code>. Bila terlanjur ter-mirror di 1 klip tanpa teks di layar, bisa di-<em>horizontal flip</em> cepat di CapCut.</td>
+              </tr>
+              <tr>
+                <td><strong>Wajah / kostum berubah, nametag Tari hilang, atau teks label sheet ikut bocor</strong></td>
+                <td>Kolom <code>Character info</code> kosong, prompt samar, terlalu banyak karakter di-attach (<em>identity bleed</em>), keyframe sendiri beda baju, atau label sheet 3-panel terbaca AI.</td>
+                <td>Isi wajib <code>Character info</code> + <code>Select a voice</code>, gunakan <strong>Character chip</strong> (bukan JPG mentah), attach <strong>hanya</strong> karakter yang tampil, tempel blok <strong>IDENTITY &amp; WARDROBE LOCK</strong> (dengan <em>&ldquo;Ignore any text labels/borders&rdquo;</em>), atau crop 1 portrait bersih + gunakan <code>Create body</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Tidak bisa attach &gt;3 gambar referensi</strong></td>
+                <td>Model terpilih <code>Veo 3.1 Quality</code> (maksimal 3 referensi).</td>
+                <td>Ganti model video di <code>Agent settings</code> ke <strong><code>Omni 1.1 Flash</code></strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Google Flow malah membuat gambar, bukan video</strong></td>
+                <td>Salah tab / mode default masih mengarah ke Image Generation.</td>
+                <td>Pastikan pengaturan &amp; ikon mode aktif di Video (<code>Omni 1.1 Flash</code>) sebelum menekan submit.</td>
+              </tr>
+              <tr>
+                <td><strong>Rasio Scene timeline jadi melebar (<code>16:9</code>)</strong></td>
+                <td>Default <code>Untitled Scene</code> terbuka dalam mode <code>16:9</code>.</td>
+                <td>Klik tombol rasio di sisi kiri timeline Scene lalu ubah kembali ke <strong><code>9:16</code></strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Total durasi video melebihi target 30 detik</strong></td>
+                <td>5 klip × 6–10 detik menghasilkan ±35–50 detik raw footage.</td>
+                <td>Prinsip produksi: <strong>lebih baik kelebihan shot daripada kekurangan shot</strong> — tinggal trim rapi saat editing.</td>
+              </tr>
+              <tr>
+                <td><strong>Pesan <em>&ldquo;Permintaan tinggi / mengantre&rdquo;</em> atau klip gagal</strong></td>
+                <td>Beban server Google Flow sedang padat.</td>
+                <td>Manfaatkan waktu tunggu untuk menyiapkan prompt shot berikutnya. Jika klip gagal/patah-patah (seperti Shot 5 live demo), regenerate ulang.</td>
+              </tr>
+              <tr>
+                <td><strong>Suara dialog tidak terdengar di preview</strong></td>
+                <td>Tab preview ter-mute atau audio codec browser belum memuat penuh.</td>
+                <td>Cek ikon speaker/mute di player; download klip untuk memverifikasi audio sudah ikut ter-render.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CHECKLIST -->
+      <section id="checklist" tabindex="-1">
+        <h2><span class="sec-num">08</span> Checklist Produksi Interaktif</h2>
+        <p class="sec-lead">
+          Tandai progres Anda dari ideasi hingga export final (tersimpan otomatis di browser Anda).
+        </p>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <strong id="checkStatus">0 / 14 langkah selesai (0%)</strong>
+            <button type="button" class="accordion-btn no-print" id="resetChecklist">Reset Checklist</button>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="checkProgressWrap">
+            <div class="progress-fill" id="checkProgress"></div>
+          </div>
+
+          <ul class="checklist" id="checklistItems">
+            <li><label><input type="checkbox" data-key="c1"> Ide cerita besar, sinopsis, premis, jumlah episode &amp; durasi/eps sudah ditetapkan.</label></li>
+            <li><label><input type="checkbox" data-key="c2"> Jumlah karakter dan latar tempat (lokasi) sudah dikunci.</label></li>
+            <li><label><input type="checkbox" data-key="c3"> Hook &amp; cliffhanger tiap episode sudah dibuat.</label></li>
+            <li><label><input type="checkbox" data-key="c4"> Naskah Full Total Episode (satu kali generate, tidak terpisah-pisah) sudah selesai.</label></li>
+            <li><label><input type="checkbox" data-key="c5"> Breakdown naskah per 1 episode aktif sudah siap.</label></li>
+            <li><label><input type="checkbox" data-key="c6"> Semua Master Reference Character (sheet 3-panel <code>9:16</code>) sudah di-generate.</label></li>
+            <li><label><input type="checkbox" data-key="c7"> Master Reference Lokasi (<code>9:16</code>) sudah di-generate (plus Detail Item/Keyframe bila perlu).</label></li>
+            <li><label><input type="checkbox" data-key="c8"> Prompting Script (<code>Episode &rarr; Scene &rarr; Shot</code>) sudah diekspor ke file <code>.md</code>.</label></li>
+            <li><label><input type="checkbox" data-key="c13"> <strong>Location &amp; Blocking Lock (anti-mirroring 180&deg;):</strong> posisi karakter (<code>screen-left</code>/<code>screen-right</code>), arah hadap, dan anchor background sudah dikunci sama di setiap shot dalam 1 episode.</label></li>
+            <li><label><input type="checkbox" data-key="c9"> <code>Agent settings</code> Google Flow sudah disetel ke <code>9:16</code> &amp; <code>Omni 1.1 Flash</code> (cek jumlah variasi <code>x1–x4</code>).</label></li>
+            <li><label><input type="checkbox" data-key="c10"> Semua karakter sudah didaftarkan lewat <code>Create Character</code> (lengkap dengan <code>Character info</code> terkunci &amp; <code>Select a voice</code>).</label></li>
+            <li><label><input type="checkbox" data-key="c14"> <strong>Identity &amp; Wardrobe Lock:</strong> tiap shot hanya meng-attach karakter yang tampil + menyebut ulang detail baju/aksesoris eksak &amp; mengecek konsistensi keyframe.</label></li>
+            <li><label><input type="checkbox" data-key="c11"> Seluruh klip video sudah di-generate <strong>per shot</strong> dengan referensi yang tepat.</label></li>
+            <li><label><input type="checkbox" data-key="c12"> Semua klip sudah disambungkan di <code>Scenes</code> (<code>9:16</code>) atau dipoles akhir di CapCut + SFX/subtitle.</label></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SUMBER -->
+      <section id="sumber" tabindex="-1">
+        <h2><span class="sec-num">09</span> Sumber Data &amp; Transparansi Akurasi</h2>
+        <p class="sec-lead">
+          Seluruh materi dalam halaman ini merangkum 4 file sumber lokal berikut tanpa mengarang fitur di luar rekaman.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama File Sumber</th>
+                <th>Tipe / Durasi</th>
+                <th>Kontribusi Data ke Dokumentasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Tutorial Generate Video Ai Drama.txt</code></td>
+                <td>Teks (34 baris)</td>
+                <td>Kerangka 10 langkah teori, catatan Gemini AI / ChatGPT / Google Flow, dan ringkasan 8 langkah + 3 langkah hands-on.</td>
+              </tr>
+              <tr>
+                <td><code>Ideasi Ide.mkv</code></td>
+                <td>Video 1080p60 (18 mnt 15 dtk)</td>
+                <td>Alasan pemilihan Gemini AI vs ChatGPT, pentingnya deklarasi durasi/episode untuk timecode, tips konsistensi cerita, opsi detail item/properti UGC, serta contoh seri multi-episode (<em>Suamiku Bukan Orang Biasa</em>).</td>
+              </tr>
+              <tr>
+                <td><code>Hands on Part 1.mkv</code></td>
+                <td>Video 1080p60 (51,5 dtk)</td>
+                <td>Persiapan awal sesi live &amp; transisi share screen sebelum memulai prompt di Gemini AI.</td>
+              </tr>
+              <tr>
+                <td><code>Hands on Part 2.mkv</code></td>
+                <td>Video 1080p60 (64 mnt 51 dtk)</td>
+                <td>Seluruh proses nyata studi kasus <em>Ironi Lima Ratus Perak</em>, prompt verbatim Gemini &amp; VS Code (<code>prompt_script_episode_1.md</code>), layout Character Sheet 3-panel, pengaturan <code>Agent settings</code> Google Flow (<code>Nano Banana 2.1</code>, <code>Omni 1.1 Flash</code>, limit 3 referensi <code>Veo 3.1 Quality</code>), dialog hasil render, kredit (±15/klip), revisi, <code>Scenes</code>, dan troubleshooting nyata.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <!-- MODE NOTEPAD (PLAIN TEXT LENGKAP) -->
+      <section id="mode-notepad" tabindex="-1">
+        <h2><span class="sec-num">10</span> Mode Notepad (List Sederhana Lengkap)</h2>
+        <p class="sec-lead">
+          Versi teks polos gaya Notepad seperti file <code>Tutorial Generate Video Ai Drama.txt</code>, sudah dilengkapi semua detail penting, penanda <strong>[WAJIB]</strong> / <strong>[OPSIONAL]</strong>, aturan anti-mirroring, setup karakter, dan troubleshooting. Bisa langsung di-copy atau diunduh sebagai <code>.txt</code>.
+        </p>
+
+        <div class="notepad-window">
+          <div class="notepad-bar">
+            <span class="notepad-file">
+              <span class="notepad-dots" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="d3"></span></span>
+              Tutorial_AI_Drama_Google_Flow_Lengkap.txt
+            </span>
+            <div class="notepad-actions no-print">
+              <span class="copy">
+                <button type="button" class="notepad-copy-btn copy-button" command="--copy" commandfor="notepadText" aria-label="Salin seluruh catatan mode Notepad">
+                  <svg class="ic-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <svg class="ic-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Copy Semua</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+              <button type="button" class="notepad-copy-btn" id="downloadTxtBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download .txt</span>
+              </button>
+            </div>
+          </div>
+          <pre class="notepad-body"><code id="notepadText">================================================================================
+PANDUAN LENGKAP GENERATE VIDEO AI DRAMA (SERIES / DRACIN) — GOOGLE FLOW
+================================================================================
+
+Target Format   : Vertikal 9:16 (Contoh: 30 detik / episode)
+Estimasi Kredit : ±15 kredit per klip video (10 detik)
+Jalur Cepat     : 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 6 -&gt; 9 -&gt; 10 (8 langkah WAJIB)
+Jalur Lengkap   : Semua 10 langkah (+ 7 Detail Item &amp; 8 Keyframe)
+
+--------------------------------------------------------------------------------
+## A. PEMBAGIAN PERAN TOOLS
+--------------------------------------------------------------------------------
+1. Gemini AI (Flash / Deep Dive)
+   - Paling kuat untuk riset ide cerita, sinopsis, premis, naskah full.
+   - Bisa juga dipakai generate Master Reference (tool Images, rasio 9:16).
+2. ChatGPT
+   - Kuat untuk breakdown, image reference / detail properti, dan prompting script.
+3. Google Flow
+   - Khusus produksi video AI per shot, Create Character, dan Scene Builder.
+   - Image default : 9:16 | Nano Banana 2.1
+   - Video default : 9:16 | Omni 1.1 Flash | x1 atau x2 (hemat kredit)
+   - Hindari Veo 3.1 Quality jika butuh &gt;3 gambar referensi (batas maks 3).
+4. CapCut / Editor Eksternal (Disarankan)
+   - Untuk finishing final: potong jeda, rapikan transisi, tambah SFX, musik, subtitle,
+     dan atasi inkonsistensi visual kecil.
+
+--------------------------------------------------------------------------------
+## B. ALUR LENGKAP 10 LANGKAH (MULAI DARI NO. 1 TANPA SKIP INTI)
+--------------------------------------------------------------------------------
+[FASE GLOBAL SERI — 1X DI AWAL • SARAN: GEMINI AI]
+
+1. [MULAI] [WAJIB] Ide Cerita (Ideasi) Besar
+   - Tentukan ide konflik besar, sinopsis, premis, jumlah karakter, &amp; latar lokasi.
+   - LANGSUNG deklarasikan jumlah episode (misal: 3 episode atau 5 episode).
+
+2. [WAJIB] Penentuan Durasi Waktu Setiap Episode
+   - Tetapkan durasi sejak awal (misal: 30 detik/eps atau 90 detik/eps).
+   - Supaya AI otomatis membuat timecode (00:00-00:03, 00:03-00:10, dst).
+
+3. [WAJIB] Naskah Full Total Episode (+ Hook &amp; Cliffhanger)
+   - Buat Hook dan Cliffhanger untuk tiap episode terlebih dahulu.
+   - Masukkan Hook &amp; Cliffhanger ke dalam Naskah Full Total Episode.
+   - HINDARI generate naskah per episode terpisah supaya cerita tidak inkonsisten.
+
+[FASE PER 1 EPISODE — ULANGI PER EPISODE • SARAN: CHATGPT / GEMINI -&gt; FLOW]
+
+4. [WAJIB] Breakdown Naskah per Episode
+   - Copy-paste HANYA 1 episode yang sedang digarap (misal Ep 1 saja).
+   - Isi: Durasi target, fokus babak, karakter terlibat, wardrobe, properti.
+
+5. [WAJIB] Generate Master Reference Character (Rasio 9:16)
+   - Generate untuk SEMUA karakter (misal: Rian, Tari, Pak Budi, Irfan).
+   - Format Sheet 3-Panel:
+     * Kiri         : Full-body view (postur, kostum lengkap, sepatu, tas)
+     * Kanan Atas   : Headshots - Moods (3 ekspresi emosi utama)
+     * Kanan Bawah  : Detail / Wardrobe close-up (ID card, nametag, lanyard, prop)
+
+6. [WAJIB] Generate Master Reference Lokasi / Latar Tempat (Rasio 9:16)
+   - Gunakan konsep bottle episode (1 lokasi utama) bila memungkinkan biar hemat.
+   - Muat full-location view, multi-angle camera view, &amp; detail close-up properti.
+
+7. [OPSIONAL • BOLEH SKIP] Detail Item / Properti Khusus
+   - Wajib hanya untuk produk UGC / Ads / iklan atau barang ikonik cerita
+     (misal: koper tertentu, laptop merek tertentu, mobil, kemasan produk).
+
+8. [OPSIONAL • BOLEH SKIP] Generate Keyframe
+   - Membantu komposisi awal shot lebih konsisten.
+   - Jika keyframe justru beda baju/wajah dari Master Ref JPG, LEWATI langkah ini.
+
+9. [WAJIB] Prompting Script Setiap Episode (Export ke file .md)
+   - Hierarki wajib: Episode -&gt; Scene -&gt; Shot
+   - Setiap shot berisi: Timecode, Format 9:16, Visual Prompt (EN), Camera Movement,
+     Audio/SFX, dan Dialog (ID).
+   - Ekspor ke .md (contoh: prompt_script_episode_1.md) &amp; buka di VS Code
+     agar mudah copy-paste 1 shot demi 1 shot.
+
+10. [WAJIB] Generate Video di Google Flow (Per Shot!)
+    - Masukkan: Prompt 1 Shot + Blok Continuity Lock + Identity &amp; Wardrobe Lock
+      + Character chip yang tampil + Master Ref Lokasi tetap + [Item/Keyframe opsional].
+    - JANGAN paste semua shot 1 episode sekaligus!
+
+--------------------------------------------------------------------------------
+## C. URUTAN PRAKTIK HANDS-ON (RINGKASAN CEPAT)
+--------------------------------------------------------------------------------
+[GEMINI AI]
+1. Ide cerita awal
+   Contoh: "ide cerita hari yang menyebalkan, contoh 1 konflik, perdebatan
+   soal uang kembalian permen di kasir minimarket. 3 episode x 30 detik."
+2. "Buatkan Sinopsis dan Premis"
+3. "Tentukan Jumlah Character, Penentuan Latar Tempat / Lokasi"
+4. "Buatkan Hook dan Cliffhanger untuk setiap episode"
+5. "Buatkan Naskah Full Total Episode (masukkan hook dan cliffhanger ke dalamnya)"
+6. "Buatkan Master Reference Character dari [Nama] berdasarkan data di atas"
+   (Aktifkan tool Images + rasio 9:16)
+7. Generate Master Reference Lokasi (rasio 9:16)
+8. "Buatkan dalam bentuk .md Prompt Eps 1 sampai 3 (Episode -&gt; Scene -&gt; Shot)"
+
+[GOOGLE FLOW]
+1. Upload semua gambar Master Reference (karakter + lokasi) ke project.
+2. Buka Agent settings:
+   - Confirm before generating : Never (otomatis jalan) / Always (cek dulu)
+   - Image generation default  : 9:16 | x2 | Nano Banana 2.1
+   - Video generation default  : 9:16 | x1 atau x2 (hemat) | Omni 1.1 Flash
+3. Setup Character (WAJIB agar wajah &amp; baju tidak berubah):
+   - Characters -&gt; New character (atau + kanan atas -&gt; Create Character)
+   - Klik + -&gt; Add media -&gt; pilih JPG karakter -&gt; Add to prompt
+   - Isi Nama pendek &amp; konsisten (Rian, Tari, Pak Budi, Irfan)
+   - WAJIB isi kolom "Character info" (JANGAN kosongkan!)
+   - Pilih "Select a voice"
+   - Jika sheet 3-panel bikin bingung: pakai portrait bersih + klik "Create body"
+   - Klik Done
+4. Generate Video PER SHOT (1 shot = 1 kali submit):
+   - Klik + kiri bawah -&gt; pilih HANYA Character chip yang tampil + 1 Lokasi tetap
+   - Paste Prompt 1 Shot + blok Continuity Lock + blok Identity &amp; Wardrobe Lock
+   - Cek hasil (wajah, baju, nametag, suara dialog bahasa Indonesia)
+5. Sambungkan Klip:
+   - Cara 1 (Flow): + kanan atas -&gt; Create Scene / Scenes -&gt; UBAH RASIO KE 9:16
+     (default sering 16:9!) -&gt; Add media urut Shot 1 sampai Shot 5.
+   - Cara 2 (Terbaik): Download semua klip -&gt; edit di CapCut (trim + SFX + subtitle).
+
+--------------------------------------------------------------------------------
+## D. ATURAN WAJIB ANTI-GANTI BACKGROUND &amp; ANTI-MIRRORING (180 DERAJAT)
+--------------------------------------------------------------------------------
+Jika 1 episode TIDAK berpindah tempat:
+- Pakai 1 file Master Reference Lokasi yang sama untuk SEMUA shot.
+- Kunci kamera tetap di satu sisi garis 180 derajat (jangan lompat sisi!).
+- Kunci posisi karakter (screen-left / screen-right), arah hadap, dan anchor background.
+- Contoh studi kasus "Ironi Lima Ratus Perak":
+  * Tari (kasir)   : ALWAYS SCREEN-LEFT belakang meja kasir, hadap KANAN
+                     (anchor belakang: rak rokok, baterai, permen, mesin POS)
+  * Rian (pembeli) : ALWAYS SCREEN-RIGHT depan meja kasir, hadap KIRI
+                     (anchor belakang: lorong snack, antrean, pintu kaca gerimis)
+  * Pak Budi       : ALWAYS di belakang kanan Rian (lorong antrean)
+  * Irfan (SPV)    : masuk dari arah kiri / pintu gudang belakang
+
+[TEMPEL DI SETIAP SHOT PROMPT]:
+CONTINUITY LOCK (SAME LOCATION &amp; 180-DEGREE AXIS — NO MIRRORING):
+- Exact same location in every shot: [nama &amp; deskripsi lokasi persis sama].
+- Do NOT change background, wall colors, lighting, props, or camera side.
+- Do NOT flip or mirror horizontal positions across shots.
+- Fixed blocking: [Nama A] stays SCREEN-LEFT facing RIGHT; [Nama B] stays SCREEN-RIGHT facing LEFT.
+
+--------------------------------------------------------------------------------
+## E. ATURAN WAJIB ANTI-BERUBAH WAJAH, BAJU &amp; ATRIBUT KARAKTER
+--------------------------------------------------------------------------------
+[ISI DI KOLOM "Character info" SAAT CREATE CHARACTER]:
+CHARACTER IDENTITY &amp; WARDROBE (LOCKED — NEVER CHANGE):
+- Name: [Nama]
+- Face &amp; hair: [usia]-year-old Indonesian [man/woman], [detail wajah/kulit/rambut persis JPG].
+- Fixed outfit: [warna + model baju + lengan + celana + celemek/jaket + sepatu].
+- Fixed accessories: [lanyard/ID card/nametag/tas/helm — warna &amp; posisi].
+- Rules: NEVER change outfit color, NEVER remove accessories/nametag, NEVER alter hairstyle.
+
+[TEMPEL DI SETIAP SHOT PROMPT]:
+IDENTITY &amp; WARDROBE LOCK:
+- Match each attached Character reference 100% faithfully: exact face, hairstyle,
+  skin tone, outfit colors, sleeves, trousers, and accessories.
+- Do NOT swap faces or outfits between characters.
+- Do NOT invent, recolor, or remove any clothing item or accessory.
+- Ignore any text labels/borders inside the reference sheet image; render only the real person.
+
+[PROMPT REVISI BILA 1 KLIP MELESET]:
+Fix this video strictly to match the attached Character references.
+Restore [Nama]'s exact face, hairstyle, and exact wardrobe ([sebut ulang warna baju &amp; atribut]).
+Do NOT alter camera angle, lighting, background location, lip-sync, or dialogue.
+
+--------------------------------------------------------------------------------
+## F. STUDI KASUS SINGKAT: "IRONI LIMA RATUS PERAK" (3 EPS x 30 DETIK)
+--------------------------------------------------------------------------------
+Karakter : Rian (27), Tari (22), Pak Budi (45), Irfan (29)
+Lokasi   : Area Kasir Minimarket 24 Jam (bottle episode)
+- Eps 1 (Titik Pemicu):
+  * Shot 1 (00:00-00:03) [HOOK]: Permen di atas uang Rp2.000. "Kembaliannya permen ya, Mas."
+  * Shot 2 (00:03-00:10): Tari sebut total Rp97.500, kembalian Rp2.000 + 2 permen.
+  * Shot 3 (00:10-00:20): Rian minta koin Rp500; Tari bilang kosong dari siang.
+  * Shot 4 (00:20-00:26): Close-up Rian: "Nggak sama! Permen bukan alat pembayaran yang sah!"
+  * Shot 5 (00:26-00:30) [CLIFFHANGER]: Pak Budi bentak: "Woy, buruan dong! Masalah permen doang bikin macet!"
+- Eps 2 (Ledakan Ego): Laci kasir dibanting, adu mulut Rian vs Tari vs Pak Budi, pintu gudang terbuka.
+- Eps 3 (Ironi Lima Ratus Perak): Irfan (SPV) keluar beri koin Rp500 dari saku sendiri,
+  Rian malu lalu keluar ke hujan dengan jingle: "Terima kasih, silakan datang kembali!"
+
+--------------------------------------------------------------------------------
+## G. TROUBLESHOOTING CEPAT (DARI LIVE DEMO)
+--------------------------------------------------------------------------------
+- Video cuma jadi 10 detik &amp; dialog diringkas  -&gt; Generate per shot (jangan gabung 1 eps).
+- Background ganti / posisi ter-mirror         -&gt; Pakai 1 lokasi tetap + CONTINUITY LOCK 180°.
+                                                   (Trik darurat tanpa teks: horizontal flip di CapCut).
+- Wajah/baju berubah / nametag hilang          -&gt; Isi Character info + pakai Character chip
+                                                   + attach hanya karakter yang tampil + WARDROBE LOCK.
+- Tidak bisa attach &gt;3 referensi               -&gt; Ganti model dari Veo 3.1 Quality ke Omni 1.1 Flash.
+- Malah jadi gambar bukan video                -&gt; Pastikan mode aktif Video (Omni 1.1 Flash).
+- Scene builder melebar (16:9)                 -&gt; Klik tombol rasio kiri timeline -&gt; ubah ke 9:16.
+- Durasi total &gt;30 detik                       -&gt; Normal &amp; lebih aman; trim rapi di CapCut.
+- Antrean high demand / klip gagal             -&gt; Siapkan prompt shot lain saat antre; regenerate bila patah.
+- Suara tidak terdengar di preview             -&gt; Cek ikon mute atau download klip untuk verifikasi.
+================================================================================</code></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // 1. Mobile sidebar drawer
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('backdrop');
+
+    function setMenu(open) {
+      sidebar.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+    }
+
+    menuToggle.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+    backdrop.addEventListener('click', () => setMenu(false));
+    document.querySelectorAll('.toc a').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sidebar.classList.contains('open')) setMenu(false);
+    });
+
+    // 2. Two-state dark mode toggle (Modern Web Guidance)
+    const themeToggle = document.getElementById('themeToggle');
+    const metaScheme = document.querySelector('meta[name="color-scheme"]');
+    const systemDarkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function currentRenderedScheme() {
+      if (metaScheme.content === 'light' || metaScheme.content === 'dark') return metaScheme.content;
+      return systemDarkMQ.matches ? 'dark' : 'light';
+    }
+
+    function applyScheme(value) {
+      metaScheme.content = value || 'light dark';
+      try {
+        if (value === 'light' || value === 'dark') localStorage.setItem('color-scheme', value);
+        else localStorage.removeItem('color-scheme');
+      } catch {}
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const target = currentRenderedScheme() === 'dark' ? 'light' : 'dark';
+      const systemScheme = systemDarkMQ.matches ? 'dark' : 'light';
+      applyScheme(target === systemScheme ? null : target);
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'color-scheme') {
+        metaScheme.content = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : 'light dark';
+      }
+    });
+
+    // 3. Scrollspy (native scroll-target-group + IntersectionObserver fallback)
+    if (CSS.supports && CSS.supports('scroll-target-group: auto')) {
+      const syncAriaCurrent = () => {
+        const currentLink = document.querySelector('#tocNav a:target-current');
+        document.querySelectorAll('#tocNav a').forEach((link) => {
+          link.setAttribute('aria-current', link === currentLink ? 'true' : 'false');
+        });
+      };
+      document.addEventListener('DOMContentLoaded', syncAriaCurrent);
+      document.addEventListener('scrollend', syncAriaCurrent);
+      syncAriaCurrent();
+    } else {
+      const navLinks = document.querySelectorAll('#tocNav a');
+      const targets = [...document.querySelectorAll('main section[id], main h3[id]')];
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach((link) => {
+              const active = link.getAttribute('href') === `#${id}`;
+              link.classList.toggle('target-current', active);
+              link.setAttribute('aria-current', String(active));
+            });
+          }
+        });
+      }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+      targets.forEach((el) => obs.observe(el));
+    }
+
+    // 4. Copy button using Invoker Commands + CommandEvent fallback (Modern Web Guidance)
+    const timers = new WeakMap();
+    let lastMessage = '';
+
+    function legacyCopy(text) {
+      const prev = document.activeElement;
+      const field = Object.assign(document.createElement('textarea'), { value: text });
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+      document.body.append(field);
+      field.select();
+      try {
+        return document.execCommand('copy');
+      } finally {
+        field.remove();
+        prev?.focus({ preventScroll: true });
+      }
+    }
+
+    function report(button, ok) {
+      const tip = button.nextElementSibling;
+      clearTimeout(timers.get(button));
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      let message = ok ? 'Disalin' : 'Gagal salin';
+      if (message === lastMessage) message += '\u00A0';
+      lastMessage = message;
+      tip.textContent = '';
+      void button.offsetWidth;
+      button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+      requestAnimationFrame(() => { tip.textContent = message; });
+      timers.set(button, setTimeout(() => {
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        tip.textContent = '';
+      }, 2000));
+    }
+
+    async function copyTarget(button, target) {
+      const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        report(button, true);
+      } catch {
+        report(button, legacyCopy(text));
+      }
+    }
+
+    // 5. Accordion Expand/Collapse All + Command handlers
+    function handleToggleAll(button, container) {
+      const expand = button.getAttribute('aria-expanded') !== 'true';
+      container.querySelectorAll(':scope > details').forEach((d) => { d.open = expand; });
+      button.setAttribute('aria-expanded', String(expand));
+    }
+
+    if ('CommandEvent' in window) {
+      document.addEventListener('command', (event) => {
+        if (event.command === '--copy') copyTarget(event.source, event.target);
+        if (event.command === '--toggle-all') handleToggleAll(event.source, event.target);
+      }, true);
+    } else {
+      document.addEventListener('click', (event) => {
+        if (event.defaultPrevented) return;
+        const copyBtn = event.target.closest('button[command="--copy"]');
+        if (copyBtn) {
+          const target = document.getElementById(copyBtn.getAttribute('commandfor'));
+          if (target) copyTarget(copyBtn, target);
+          return;
+        }
+        const toggleBtn = event.target.closest('button[command="--toggle-all"]');
+        if (toggleBtn) {
+          const container = document.getElementById(toggleBtn.getAttribute('commandfor'));
+          if (container) handleToggleAll(toggleBtn, container);
+        }
+      });
+    }
+
+    document.addEventListener('toggle', (event) => {
+      if (!event.target.matches('#alur-steps > details')) return;
+      const btn = document.querySelector('[commandfor="alur-steps"][command="--toggle-all"]');
+      if (!btn) return;
+      const items = [...document.querySelectorAll('#alur-steps > details')];
+      btn.setAttribute('aria-expanded', String(items.every((d) => d.open)));
+    }, { capture: true });
+
+    // 6. Prompt Bank Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const promptCards = document.querySelectorAll('.prompt-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.filter;
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        promptCards.forEach((card) => {
+          card.hidden = cat !== 'all' && card.dataset.cat !== cat;
+        });
+      });
+    });
+
+    // 7. Interactive Prompt Builder
+    const builderInputs = ['b-ide', 'b-ep', 'b-dur', 'b-rasio', 'b-kar', 'b-lok'].map((id) => document.getElementById(id));
+    const builderOut = document.getElementById('b-out');
+
+    function updateBuilder() {
+      const [ide, ep, dur, rasio, kar, lok] = builderInputs.map((el) => el.value.trim());
+      builderOut.textContent =
+`=== LANGKAH 1-2: IDEASI & STRUKTUR (GEMINI AI) ===
+Buatkan ide cerita drama seri vertikal berdasarkan konflik: "${ide}".
+Target: ${ep || 3} episode, durasi ${dur || 30} detik per episode, format ${rasio}.
+Buatkan Sinopsis, Premis, lalu kunci karakter (${kar}) dan latar tempat (${lok}).
+
+=== LANGKAH 3: HOOK, CLIFFHANGER & NASKAH FULL ===
+Buatkan Hook dan Cliffhanger untuk setiap episode, lalu susun Naskah Full Total Episode (${ep || 3} episode sekaligus) dengan timecode lengkap dan masukkan hook + cliffhanger ke dalamnya. Jangan generate terpisah per episode.
+
+=== LANGKAH 4-6: PER EPISODE (CHATGPT / GEMINI) ===
+Breakdown naskah Episode 1 saja.
+Lalu buatkan Master Reference Character sheet 3-panel (Full-Body View, 3 Headshots Moods, Detail/Wardrobe Close-up) rasio ${rasio} untuk: ${kar}.
+Lalu buatkan Master Reference Lokasi untuk: ${lok}.
+
+=== LANGKAH 9: PROMPTING SCRIPT (.MD) ===
+Buatkan dalam bentuk .md Prompt Script Episode 1 dengan hierarki Episode -> Scene -> Shot.
+Untuk setiap shot cantumkan: Timecode, Format ${rasio}, Visual Prompt (bahasa Inggris), Camera Movement, Audio/SFX, dan Dialog (bahasa Indonesia).
+
+ATURAN KONSISTENSI WAJIB (ANTI-GANTI BACKGROUND & ANTI-MIRRORING):
+- Jika 1 episode tidak berpindah tempat, WAJIB kunci lokasi "${lok}" yang sama persis di setiap shot (pencahayaan, tata letak ruangan, warna dinding, dan properti utama tetap sama).
+- Terapkan aturan 180 derajat: tentukan dan pertahankan posisi tetap tiap karakter (screen-left / screen-right), arah hadap (facing left / right), serta anchor background di setiap Visual Prompt. Jangan membalik/mirror posisi karakter antar shot.
+- Sertakan blok "CONTINUITY LOCK" di akhir setiap shot prompt.`;
+    }
+
+    builderInputs.forEach((el) => el.addEventListener('input', updateBuilder));
+    updateBuilder();
+
+    // 8. Persistent Checklist
+    const STORAGE_KEY = 'ai-drama-flow-checklist-v1';
+    const checkboxes = [...document.querySelectorAll('#checklistItems input[type="checkbox"]')];
+    const checkStatus = document.getElementById('checkStatus');
+    const checkProgress = document.getElementById('checkProgress');
+    const checkProgressWrap = document.getElementById('checkProgressWrap');
+
+    function loadChecklist() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        checkboxes.forEach((cb) => { cb.checked = Boolean(saved[cb.dataset.key]); });
+      } catch {}
+      renderChecklist();
+    }
+
+    function saveChecklist() {
+      const data = {};
+      checkboxes.forEach((cb) => { data[cb.dataset.key] = cb.checked; });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {}
+    }
+
+    function renderChecklist() {
+      const total = checkboxes.length;
+      const done = checkboxes.filter((cb) => cb.checked).length;
+      const pct = Math.round((done / total) * 100);
+      checkStatus.textContent = `${done} / ${total} langkah selesai (${pct}%)`;
+      checkProgress.style.width = `${pct}%`;
+      checkProgressWrap.setAttribute('aria-valuenow', String(pct));
+    }
+
+    checkboxes.forEach((cb) => cb.addEventListener('change', () => {
+      saveChecklist();
+      renderChecklist();
+    }));
+
+    document.getElementById('resetChecklist').addEventListener('click', () => {
+      checkboxes.forEach((cb) => { cb.checked = false; });
+      saveChecklist();
+      renderChecklist();
+    });
+
+    loadChecklist();
+
+    // 9. Reading progress bar
+    const readingProgress = document.getElementById('readingProgress');
+    function updateReadingProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      readingProgress.style.width = `${pct}%`;
+    }
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+    updateReadingProgress();
+
+    // 10. Step filter (All / Wajib / Opsional)
+    const stepFilterBtns = document.querySelectorAll('[data-step-filter]');
+    const stepItems = document.querySelectorAll('#alur-steps > details');
+    stepFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.stepFilter;
+        stepFilterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        stepItems.forEach((item) => {
+          item.hidden = mode !== 'all' && item.dataset.req !== mode;
+        });
+      });
+    });
+
+    // 11. Native <dialog> Lightbox Gallery (Modern Web Guidance)
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbCount = document.getElementById('lbCount');
+    const lbTriggers = [...document.querySelectorAll('[data-lightbox-src]')];
+    let lbIndex = 0;
+
+    function showLightbox(index) {
+      if (!lbTriggers.length) return;
+      lbIndex = (index + lbTriggers.length) % lbTriggers.length;
+      const el = lbTriggers[lbIndex];
+      lbImg.src = el.dataset.lightboxSrc;
+      lbImg.alt = el.querySelector('img')?.alt || el.dataset.lightboxTitle || '';
+      lbTitle.textContent = el.dataset.lightboxTitle || 'Screenshot Praktik';
+      lbCaption.textContent = el.dataset.lightboxCaption || '';
+      lbCount.textContent = `${lbIndex + 1} / ${lbTriggers.length}`;
+      if (!lightbox.open) lightbox.showModal();
+    }
+
+    lbTriggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => showLightbox(idx));
+    });
+    document.getElementById('lbPrev').addEventListener('click', () => showLightbox(lbIndex - 1));
+    document.getElementById('lbNext').addEventListener('click', () => showLightbox(lbIndex + 1));
+    document.getElementById('lbClose').addEventListener('click', () => lightbox.close());
+
+    // Backdrop click to close
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+    // Keyboard navigation
+    lightbox.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') showLightbox(lbIndex + 1);
+      if (e.key === 'ArrowLeft') showLightbox(lbIndex - 1);
+    });
+
+    // 12. Download Notepad plain-text file
+    document.getElementById('downloadTxtBtn').addEventListener('click', () => {
+      const content = document.getElementById('notepadText').innerText;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Tutorial_AI_Drama_Google_Flow_Lengkap.txt';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+
+  <dialog id="lightbox" aria-labelledby="lbTitle">
+    <div class="lb-head">
+      <strong id="lbTitle">Screenshot Praktik</strong>
+      <div class="lb-actions">
+        <span class="lb-count" id="lbCount">1 / 15</span>
+        <button type="button" class="icon-btn" id="lbPrev" aria-label="Gambar sebelumnya">&larr;</button>
+        <button type="button" class="icon-btn" id="lbNext" aria-label="Gambar berikutnya">&rarr;</button>
+        <button type="button" class="icon-btn" id="lbClose" commandfor="lightbox" command="close" aria-label="Tutup pratinjau">&times;</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="">
+    </div>
+    <div class="lb-foot" id="lbCaption"></div>
+  </dialog>
+</body>
+</html>
